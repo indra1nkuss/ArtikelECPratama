@@ -500,8 +500,10 @@ function initScrollUI() {
     const progress   = totalH > 0 ? scrollY / totalH : 0;
     const pct        = Math.round(progress * 100);
 
-    // Counter (bottom corner)
+    // Counter (bottom corner — hidden on top 3D hero so it never overlaps #cmp)
+    const scrollCounter = document.getElementById('sxScrollCounter');
     if (counterVal) counterVal.textContent = String(pct).padStart(2, '0');
+    if (scrollCounter) scrollCounter.classList.toggle('visible', scrollY > 180);
 
     // Progress bar (top)
     if (progressBar) progressBar.style.width = pct + '%';
@@ -514,9 +516,6 @@ function initScrollUI() {
 
     // Active floating nav dot
     updateActiveChapter(scrollY);
-
-    // Timeline line progress fallback
-    updateTimelineProgress();
   }
 
   // Listen on both native scroll and lenis
@@ -532,7 +531,6 @@ function initScrollUI() {
 /* Active chapter detection for floating nav */
 const chapters = [
   { id: 'ch-hero',    dot: null },
-  { id: 'ch-opening', dot: null },
   { id: 'ch-carbon',  dot: null },
   { id: 'ch-pillars', dot: null },
   { id: 'ch-journey', dot: null },
@@ -548,17 +546,13 @@ function initChapterDots() {
 
 function updateActiveChapter(scrollY) {
   const navDots = document.querySelectorAll('.fnav-dot');
-  const stage = document.querySelector('.sx-stage-container');
-  const stageHeight = stage ? stage.offsetHeight : window.innerHeight * 7;
+  const sectionIds = ['ch-hero', 'ch-carbon', 'ch-pillars', 'ch-journey', 'ch-gallery', 'ch-numbers'];
 
   let currentActive = 'ch-hero';
-  if (scrollY < stageHeight * 0.35) {
+  if (scrollY < window.innerHeight * 0.45) {
     currentActive = 'ch-hero';
-  } else if (scrollY < stageHeight * 0.95) {
-    currentActive = 'ch-opening';
   } else {
-    const lowerSectionIds = ['ch-carbon', 'ch-pillars', 'ch-journey', 'ch-gallery', 'ch-numbers', 'ch-visi'];
-    for (const id of lowerSectionIds) {
+    for (const id of sectionIds) {
       const el = document.getElementById(id);
       if (el) {
         const rect = el.getBoundingClientRect();
@@ -697,17 +691,6 @@ let galleryRevealTween = null;
 function initGalleryFilters() {
   const filterBtns = document.querySelectorAll('.gfilter-btn');
   const grid = document.getElementById('galleryGrid');
-    // Scroll ke Narasi Lengkap
-  const jumpBtn = document.getElementById('lbJumpToDesc');
-  const scrollIndicator = document.getElementById('lbScrollIndicator');
-  function scrollToNarasi() {
-    if (desc) {
-      desc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-  if (jumpBtn) jumpBtn.addEventListener('click', scrollToNarasi);
-  if (scrollIndicator) scrollIndicator.addEventListener('click', scrollToNarasi);
-
   const cards = Array.from(document.querySelectorAll('.gallery-card'));
   if (!filterBtns.length || !cards.length) return;
 
@@ -1360,7 +1343,7 @@ function initLightbox() {
 
     // 1. Header Informasi
     if (badge) {
-      badge.innerHTML = topic.badge || 'Sertifikasi';
+      badge.innerHTML = topic.badge || 'Certification';
       badge.className = 'lightbox-badge ' + (topic.badgeClass || '');
     }
     if (multiTag) {
@@ -1585,6 +1568,17 @@ function initLightbox() {
     });
   }
 
+  // Scroll to full details inside Lightbox Modal
+  const jumpBtn = document.getElementById('lbJumpToDesc');
+  const scrollIndicator = document.getElementById('lbScrollIndicator');
+  function scrollToNarasi() {
+    if (desc) {
+      desc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  if (jumpBtn) jumpBtn.addEventListener('click', scrollToNarasi);
+  if (scrollIndicator) scrollIndicator.addEventListener('click', scrollToNarasi);
+
   // ── Keyboard Support ──
   document.addEventListener('keydown', (e) => {
     const fsActive = fsOverlay && fsOverlay.classList.contains('active');
@@ -1620,15 +1614,6 @@ function initFloatingNav() {
         else window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      if (targetId === 'ch-opening') {
-        const stage = document.querySelector('.sx-stage-container');
-        const stageTop = stage ? stage.offsetTop : 0;
-        const stageH = stage ? stage.offsetHeight : window.innerHeight * 7;
-        const targetY = stageTop + stageH * 0.42;
-        if (lenis) lenis.scrollTo(targetY, { duration: 1.2 });
-        else window.scrollTo({ top: targetY, behavior: 'smooth' });
-        return;
-      }
       const target = document.getElementById(targetId);
       if (target) {
         if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) });
@@ -1645,11 +1630,11 @@ function initFloatingNav() {
     });
   }
 
-  // Scroll hint click
+  // Scroll hint click -> scroll smoothly to Chapter 02 (Carbon Performance)
   const scrollHint = document.getElementById('heroScrollHint');
   if (scrollHint) {
     scrollHint.addEventListener('click', () => {
-      const next = document.getElementById('ch-pillars');
+      const next = document.getElementById('ch-carbon');
       if (lenis && next) lenis.scrollTo(next, { duration: 1.4 });
       else if (next) next.scrollIntoView({ behavior: 'smooth' });
     });
@@ -1904,21 +1889,31 @@ function initCarbonPerformanceChart() {
     if (!data) return;
     activeScope = scopeKey;
 
-    // 1. Update 4 Kotak KPI
+    // 1. Update 4 Kotak KPI & Highlight matching table
     animateCounter(kpiBaselineVal, data.baselineVal, '', ' tCO₂e', false);
     animateCounter(kpiCurrentVal, data.currentVal, '', ' tCO₂e', false);
     animateCounter(kpiReductionVal, data.reductionVal, '-', ' tCO₂e', false);
     animateCounter(kpiPercentVal, data.percentReduction, '-', '%', true);
+
+    section.querySelectorAll('.carbon-table-card[data-table-scope]').forEach(card => {
+      const tScope = card.getAttribute('data-table-scope');
+      card.classList.toggle('is-scope-active', scopeKey === 'total' || tScope === scopeKey);
+    });
 
     // 2. Update Y-Axis Labels
     if (chartYAxis && data.yTicks) {
       chartYAxis.innerHTML = data.yTicks.map(t => `<span>${t}</span>`).join('');
     }
 
-    // 3. Render 7 Columns (2019 - 2025)
+    // 3. Render 7 Columns (2019 - 2025) + Glowing SVG Trajectory
     if (columnsContainer) {
       columnsContainer.innerHTML = '';
       const maxY = data.maxY;
+      const plotArea = columnsContainer.closest('.chart-plot-area');
+      const existingSvg = plotArea ? plotArea.querySelector('.chart-trend-svg') : null;
+      if (existingSvg) existingSvg.remove();
+
+      const trendPts = [];
 
       data.years.forEach((item, idx) => {
         const col = document.createElement('div');
@@ -1928,39 +1923,47 @@ function initCarbonPerformanceChart() {
         const targetPct = Math.min(100, Math.max(0, (item.target / maxY) * 100));
         const actualPct = Math.min(100, Math.max(0, (item.actual / maxY) * 100));
         const isZero = item.actual === 0;
+        const barStateClass = item.tagClass === 'tag-baseline'
+          ? 'bar-state-baseline'
+          : (item.tagClass === 'tag-over' ? 'bar-state-over' : '');
+
+        trendPts.push({
+          x: (idx + 0.5) * 100,
+          y: 100 - actualPct
+        });
 
         col.innerHTML = `
           <div class="col-delta-tag ${item.tagClass}">${item.status}</div>
 
           <div class="col-popover">
             <div class="pop-header">
-              <span class="pop-year">Tahun ${item.year}</span>
+              <span class="pop-year">Year ${item.year}</span>
               <span class="pop-badge ${item.tagClass}">${item.status}</span>
             </div>
             <div class="pop-body">
               <div class="pop-row">
                 <span class="pop-dot dot-target"></span>
-                <span>Target: <b>${item.target.toLocaleString('id-ID')} tCO₂e</b></span>
+                <span>Target: <b>${item.target.toLocaleString('en-US')} tCO₂e</b></span>
               </div>
               <div class="pop-row">
                 <span class="pop-dot dot-actual"></span>
-                <span>Aktual: <b>${item.actual.toLocaleString('id-ID')} tCO₂e</b></span>
+                <span>Actual: <b>${item.actual.toLocaleString('en-US')} tCO₂e</b></span>
               </div>
             </div>
             <div class="pop-formula">${item.note}</div>
           </div>
 
           <div class="col-bars">
-            <div class="bar-wrap" title="Target: ${item.target.toLocaleString('id-ID')} tCO₂e">
+            <div class="bar-wrap" title="Target: ${item.target.toLocaleString('en-US')} tCO₂e">
               <div class="bar bar-target" style="height: ${targetPct.toFixed(1)}%;"></div>
             </div>
-            <div class="bar-wrap" title="Aktual: ${item.actual.toLocaleString('id-ID')} tCO₂e">
-              <div class="bar bar-actual ${isZero ? 'is-zero' : ''}" style="height: ${isZero ? '6px' : actualPct.toFixed(1) + '%'};"></div>
+            <div class="bar-wrap" title="Actual: ${item.actual.toLocaleString('en-US')} tCO₂e">
+              <div class="bar bar-actual ${barStateClass} ${isZero ? 'is-zero' : ''}" style="height: ${isZero ? '6px' : actualPct.toFixed(1) + '%'};"></div>
             </div>
           </div>
 
           <div class="col-year-label">${item.year}</div>
-          <div class="col-val-label">${item.actual.toLocaleString('id-ID')}</div>
+          <div class="col-val-label">${item.actual.toLocaleString('en-US')}</div>
         `;
 
         // Click on col to toggle active popover on mobile
@@ -1974,11 +1977,55 @@ function initCarbonPerformanceChart() {
         columnsContainer.appendChild(col);
       });
 
-      // Animate bars entrance
-      if (typeof gsap !== 'undefined') {
+      // Build smooth SVG trajectory line + gradient area
+      if (plotArea && trendPts.length > 1) {
+        const lineD = trendPts.map((pt, i) => {
+          if (i === 0) return `M ${pt.x} ${pt.y}`;
+          const prev = trendPts[i - 1];
+          const cx = (prev.x + pt.x) / 2;
+          return `C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
+        }).join(' ');
+        const areaD = `${lineD} L ${trendPts[trendPts.length - 1].x} 100 L ${trendPts[0].x} 100 Z`;
+        const gradId = `trendGrad-${scopeKey}`;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'chart-trend-svg');
+        svg.setAttribute('viewBox', '0 0 700 100');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="chart-trend-area" d="${areaD}" fill="url(#${gradId})" />
+          <path class="chart-trend-line" d="${lineD}" vector-effect="non-scaling-stroke" />
+        `;
+        plotArea.appendChild(svg);
+
+        const trendLine = svg.querySelector('.chart-trend-line');
+        const trendArea = svg.querySelector('.chart-trend-area');
+        if (typeof gsap !== 'undefined' && trendLine && !prefersReduced) {
+          const len = trendLine.getTotalLength ? trendLine.getTotalLength() : 900;
+          gsap.set(trendLine, { strokeDasharray: len, strokeDashoffset: len });
+          gsap.to(trendLine, { strokeDashoffset: 0, duration: 1.15, delay: 0.15, ease: 'power3.out' });
+          if (trendArea) {
+            gsap.fromTo(trendArea, { opacity: 0 }, { opacity: 0.25, duration: 0.9, delay: 0.35, ease: 'power2.out' });
+          }
+        }
+      }
+
+      // Animate bars & delta tags entrance
+      if (typeof gsap !== 'undefined' && !prefersReduced) {
         gsap.fromTo(columnsContainer.querySelectorAll('.bar'),
           { scaleY: 0, transformOrigin: 'bottom' },
-          { scaleY: 1, duration: 0.85, stagger: 0.04, ease: 'power3.out' }
+          { scaleY: 1, duration: 0.9, stagger: 0.045, ease: 'back.out(1.25)' }
+        );
+        gsap.fromTo(columnsContainer.querySelectorAll('.col-delta-tag'),
+          { opacity: 0, y: 10, scale: 0.8 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.05, delay: 0.2, ease: 'back.out(1.6)' }
         );
       }
     }
@@ -2082,6 +2129,368 @@ function initCarbonPerformanceChart() {
   }
 }
 
+
+/* ════════════════════════════════════════════════
+   8.6. DEEP MULTI-LAYER PARALLAX & SCROLL ENGINE
+   ════════════════════════════════════════════════ */
+function initParallaxScrollAnimations() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || prefersReduced) return;
+
+  const mobile = isMobile();
+
+  // 0. Pause offscreen 3D WebGL iframe when scrolled past Hero for mobile/desktop battery & FPS
+  const heroSection = document.getElementById('ch-hero');
+  const heroIframe = document.querySelector('.hero-3d-iframe');
+  if (heroSection && heroIframe && 'IntersectionObserver' in window) {
+    const heroVisObs = new IntersectionObserver((entries) => {
+      const visible = entries[0] ? entries[0].isIntersecting : true;
+      try {
+        if (heroIframe.contentWindow) {
+          heroIframe.contentWindow.postMessage({ heroVisible: visible }, '*');
+        }
+      } catch (_) {}
+    }, { threshold: 0.02 });
+    heroVisObs.observe(heroSection);
+  }
+
+  // 1. Hero 3D -> Carbon Section: Deep scrubbed parallax exit
+  const heroBrand = document.querySelector('.hero-3d-brand');
+  const heroScrollBtn = document.getElementById('heroScrollHint');
+  if (heroSection && heroIframe) {
+    gsap.to(heroIframe, {
+      yPercent: mobile ? 14 : 28,
+      scale: mobile ? 0.97 : 0.92,
+      opacity: 0.25,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroSection,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.45
+      }
+    });
+  }
+  if (heroSection && (heroBrand || heroScrollBtn)) {
+    gsap.to([heroBrand, heroScrollBtn].filter(Boolean), {
+      y: -50,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroSection,
+        start: 'top top',
+        end: '42% top',
+        scrub: 0.35
+      }
+    });
+  }
+
+  // 2. Chapter 2 (Carbon): Multi-speed deep parallax layers
+  const carbonHeader = document.querySelector('.carbon-header');
+  if (carbonHeader) {
+    gsap.fromTo(carbonHeader,
+      { y: mobile ? 30 : 65, opacity: 0.1 },
+      {
+        y: mobile ? -10 : -24,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#ch-carbon',
+          start: 'top 95%',
+          end: 'top 25%',
+          scrub: 0.5
+        }
+      }
+    );
+  }
+  if (!mobile) {
+    const trackingBanner = document.querySelector('.carbon-target-tracking-banner');
+    const chartWrap = document.querySelector('.carbon-chart-wrap');
+    if (trackingBanner) {
+      gsap.fromTo(trackingBanner, { y: 34 }, {
+        y: -14, ease: 'none',
+        scrollTrigger: { trigger: '#ch-carbon', start: 'top 85%', end: 'bottom 20%', scrub: 0.6 }
+      });
+    }
+    if (chartWrap) {
+      gsap.fromTo(chartWrap, { y: 42 }, {
+        y: -14, ease: 'none',
+        scrollTrigger: { trigger: chartWrap, start: 'top 95%', end: 'bottom 15%', scrub: 0.6 }
+      });
+    }
+  }
+  const scopeSwitcher = document.querySelector('.carbon-scope-switcher');
+  if (scopeSwitcher) {
+    gsap.fromTo(scopeSwitcher,
+      { opacity: 0, y: 28, scale: 0.97 },
+      {
+        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: scopeSwitcher, start: 'top 88%', toggleActions: 'play none none reverse' }
+      }
+    );
+  }
+  const tableCards = gsap.utils.toArray('.carbon-table-card');
+  if (tableCards.length) {
+    gsap.fromTo(tableCards,
+      { opacity: 0, y: 40, scale: 0.98 },
+      {
+        opacity: 1, y: 0, scale: 1, duration: 0.75, stagger: 0.14, ease: 'power3.out',
+        scrollTrigger: { trigger: '.carbon-tables-wrap', start: 'top 86%', toggleActions: 'play none none reverse' }
+      }
+    );
+  }
+
+  // 3. Chapter 3 (Scope Implementasi): Deep internal image parallax + header/bridge depth
+  const opsHead = document.querySelector('.sx-ops-head');
+  if (opsHead && !mobile) {
+    gsap.fromTo(opsHead, { y: 50 }, {
+      y: -20, ease: 'none',
+      scrollTrigger: { trigger: '#ch-pillars', start: 'top 92%', end: 'top 25%', scrub: 0.5 }
+    });
+  }
+  document.querySelectorAll('.scope-detail-media img').forEach(img => {
+    gsap.fromTo(img,
+      { yPercent: mobile ? -6 : -14, scale: mobile ? 1.06 : 1.14 },
+      {
+        yPercent: mobile ? 6 : 14,
+        scale: mobile ? 1.02 : 1.04,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: img.closest('.scope-acc') || img,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.55
+        }
+      }
+    );
+  });
+
+  const opsBridge = document.querySelector('.sx-ops-bridge');
+  if (opsBridge) {
+    gsap.fromTo(opsBridge,
+      { opacity: 0, y: 48, scale: 0.97 },
+      {
+        opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out',
+        scrollTrigger: { trigger: opsBridge, start: 'top 86%', toggleActions: 'play none none reverse' }
+      }
+    );
+  }
+
+  // 4. Chapter 4 (Journey): Heading deep parallax
+  const journeyHeading = document.querySelector('#ch-journey .chapter-heading');
+  if (journeyHeading) {
+    gsap.fromTo(journeyHeading,
+      { y: mobile ? 26 : 55, opacity: 0.2 },
+      {
+        y: mobile ? -8 : -20, opacity: 1, ease: 'none',
+        scrollTrigger: {
+          trigger: '#ch-journey',
+          start: 'top 92%',
+          end: 'top 30%',
+          scrub: 0.5
+        }
+      }
+    );
+  }
+
+  // 5. Chapter 5 (Gallery): Header parallax + internal image parallax (keeps FLIP on .gallery-card clean)
+  const galleryHeader = document.querySelector('.gallery-header-row');
+  if (galleryHeader) {
+    gsap.fromTo(galleryHeader,
+      { y: mobile ? 24 : 50, opacity: 0.2 },
+      {
+        y: mobile ? -8 : -18, opacity: 1, ease: 'none',
+        scrollTrigger: {
+          trigger: '#ch-gallery',
+          start: 'top 92%',
+          end: 'top 35%',
+          scrub: 0.5
+        }
+      }
+    );
+  }
+  if (!mobile) {
+    document.querySelectorAll('.gcard-img-wrap:not(.is-doc) img').forEach(img => {
+      gsap.fromTo(img,
+        { yPercent: -8, scale: 1.1 },
+        {
+          yPercent: 8, scale: 1.04, ease: 'none',
+          scrollTrigger: {
+            trigger: img.closest('.gallery-card') || img,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6
+          }
+        }
+      );
+    });
+  }
+
+  // 6. Chapter 6 (Numbers & Closing): Deep ambient glow parallax + metrics depth + closing lift
+  const numbersGlow = document.querySelector('.numbers-bg-glow');
+  if (numbersGlow) {
+    gsap.fromTo(numbersGlow,
+      { yPercent: -28, scale: 0.85 },
+      {
+        yPercent: 28,
+        scale: 1.2,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#ch-numbers',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.55
+        }
+      }
+    );
+  }
+
+  const closingHeadline = document.querySelector('.closing-headline');
+  const closingSub = document.querySelector('.closing-sub');
+  if (closingHeadline) {
+    gsap.fromTo([closingHeadline, closingSub].filter(Boolean),
+      { opacity: 0, y: 36 },
+      {
+        opacity: 1, y: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out',
+        scrollTrigger: { trigger: '#slide6-closing', start: 'top 80%', toggleActions: 'play none none reverse' }
+      }
+    );
+  }
+}
+
+/* ════════════════════════════════════════════════
+   8.7. SOLARIS ANIMATED ENERGY GRID BACKGROUND (2-LAYER PARALLAX + LIGHTWEIGHT)
+   ════════════════════════════════════════════════ */
+function initSolarisGridBackground() {
+  const canvas = document.getElementById('solarisBgCanvas');
+  if (!canvas || prefersReduced) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let W = 0, H = 0, dpr = 1, GRID = 72;
+  const packets = [];
+  const COLORS = ['#10B981', '#E8660A', '#D97706', '#0F5C4D'];
+
+  function resize() {
+    const mobileView = window.innerWidth < 768;
+    dpr = mobileView ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    GRID = mobileView ? 88 : 72;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnPacket(p) {
+    const horiz = Math.random() < 0.5;
+    const cols = Math.max(2, Math.ceil(W / GRID));
+    const rows = Math.max(2, Math.ceil(H / GRID));
+    p.horiz = horiz;
+    p.dir = Math.random() < 0.5 ? 1 : -1;
+    p.speed = 0.7 + Math.random() * 1.1;
+    p.len = 46 + Math.random() * 60;
+    p.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    if (horiz) {
+      p.line = Math.floor(Math.random() * rows) * GRID;
+      p.pos = p.dir > 0 ? -p.len : W + p.len;
+    } else {
+      p.line = Math.floor(Math.random() * cols) * GRID;
+      p.pos = p.dir > 0 ? -p.len : H + p.len;
+    }
+  }
+
+  resize();
+  const count = W < 768 ? 8 : 20;
+  for (let i = 0; i < count; i++) {
+    const p = {};
+    spawnPacket(p);
+    p.pos = Math.random() * (p.horiz ? W : H);
+    packets.push(p);
+  }
+  window.addEventListener('resize', resize, { passive: true });
+
+  let t = 0;
+  function draw() {
+    requestAnimationFrame(draw);
+    // Skip rendering when tab is hidden or when 3D Hero completely covers screen
+    if (document.hidden || window.scrollY < H * 0.75) return;
+
+    t += 0.008;
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle sunbeam drift (desktop only for extra lightness on mobile)
+    if (W >= 768) {
+      const sx = W * (0.78 + Math.sin(t * 0.45) * 0.08);
+      const sy = H * (0.22 + Math.cos(t * 0.35) * 0.06);
+      const sunGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(W, H) * 0.46);
+      sunGrad.addColorStop(0, 'rgba(232, 102, 10, 0.06)');
+      sunGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.04)');
+      sunGrad.addColorStop(1, 'rgba(244, 247, 244, 0)');
+      ctx.fillStyle = sunGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 2-layer deep scroll-parallax grid lines
+    const scrollOffset = (window.scrollY * 0.32) % GRID;
+    const farOffset = (window.scrollY * 0.14) % (GRID * 2);
+
+    ctx.strokeStyle = 'rgba(15, 92, 77, 0.03)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let y = -farOffset; y <= H; y += GRID * 2) {
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(W, y + 0.5);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(15, 92, 77, 0.06)';
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += GRID) {
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, H);
+    }
+    for (let y = -scrollOffset; y <= H; y += GRID) {
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(W, y + 0.5);
+    }
+    ctx.stroke();
+
+    // Flowing energy packets along the grid
+    for (let i = 0; i < packets.length; i++) {
+      const p = packets[i];
+      p.pos += p.speed * p.dir;
+
+      const outOfBounds = p.horiz
+        ? (p.dir > 0 ? p.pos - p.len > W : p.pos + p.len < 0)
+        : (p.dir > 0 ? p.pos - p.len > H : p.pos + p.len < 0);
+      if (outOfBounds) spawnPacket(p);
+
+      const x1 = p.horiz ? p.pos : p.line + 0.5;
+      const y1 = p.horiz ? (p.line - scrollOffset + GRID * 100) % H + 0.5 : p.pos;
+      const x2 = p.horiz ? p.pos - p.len * p.dir : x1;
+      const y2 = p.horiz ? y1 : p.pos - p.len * p.dir;
+
+      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, p.color);
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(x1, y1, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
 
 /* ════════════════════════════════════════════════
    9. BOOT SEQUENCE
@@ -2296,6 +2705,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initOpsSectionAnimations();
     initCarbonPerformanceChart();
     initJourneyAndLowerAnimations();
+    initParallaxScrollAnimations();
 
     // Refresh after all fonts + images load
     window.addEventListener('load', () => {
@@ -2320,6 +2730,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFloatingNav();
   initHeroBgParallax();
   initClosingEnergyLogo();
+  initSolarisGridBackground();
 
   // 6. Re-measure on resize
   let resizeTimer;
