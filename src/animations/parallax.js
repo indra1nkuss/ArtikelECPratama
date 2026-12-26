@@ -125,25 +125,35 @@ export function initParallaxAndReveals() {
     heroVisObs.observe(heroSection);
   }
 
-  // Hero 3D deep parallax exit
+  // Hero 3D parallax exit (no scale shrink so Hero never appears small on refresh)
   const heroBrand = document.querySelector('.hero-3d-brand');
   const heroScrollBtn = document.getElementById('heroScrollHint');
-  if (heroSection && heroIframe) {
-    gsap.to(heroIframe, {
-      yPercent: mobile ? 14 : 28,
-      scale: mobile ? 0.97 : 0.92,
-      opacity: 0.25,
-      ease: 'none',
-      scrollTrigger: { trigger: heroSection, start: 'top top', end: 'bottom top', scrub: 0.45 }
-    });
+  if (window.scrollY < 5) {
+    gsap.set([heroIframe, heroBrand, heroScrollBtn].filter(Boolean), { clearProps: 'transform,opacity' });
+  }
+  if (heroSection && heroIframe && !mobile) {
+    gsap.fromTo(heroIframe,
+      { yPercent: 0, opacity: 1 },
+      {
+        yPercent: 20,
+        opacity: 0.35,
+        ease: 'none',
+        immediateRender: false,
+        scrollTrigger: { trigger: heroSection, start: 'top top', end: 'bottom top', scrub: 0.45 }
+      }
+    );
   }
   if (heroSection && (heroBrand || heroScrollBtn)) {
-    gsap.to([heroBrand, heroScrollBtn].filter(Boolean), {
-      y: -50,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: { trigger: heroSection, start: 'top top', end: '42% top', scrub: 0.35 }
-    });
+    gsap.fromTo([heroBrand, heroScrollBtn].filter(Boolean),
+      { y: 0, opacity: 1 },
+      {
+        y: -45,
+        opacity: 0,
+        ease: 'none',
+        immediateRender: false,
+        scrollTrigger: { trigger: heroSection, start: 'top top', end: '42% top', scrub: 0.35 }
+      }
+    );
   }
 
   // Carbon chapter multi-speed parallax

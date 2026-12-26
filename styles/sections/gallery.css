@@ -1,4 +1,4 @@
-﻿
+
 /* ==============================
    CHAPTER 5 - GALLERY & DOKUMENTASI
    ============================== */
@@ -119,11 +119,6 @@
 }
 .gcard-snippet {
   font-size: 0.84rem; color: var(--gray-txt); line-height: 1.6;
-
-  content: ""; position: absolute; left: 4px; top: 8px;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 8px rgba(232,102,10,0.6);
 }
 
 /* Card Sites Pill on Chapter 5 Gallery Grid */

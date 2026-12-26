@@ -42,8 +42,31 @@ export function initSolarisGridBackground() {
     }
   }
 
+  function drawStaticGrid() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(15, 92, 77, 0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += GRID) {
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, H);
+    }
+    for (let y = 0; y <= H; y += GRID) {
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(W, y + 0.5);
+    }
+    ctx.stroke();
+  }
+
   resize();
-  const count = W < 768 ? 8 : 20;
+  // On mobile, draw static grid once with zero continuous RAF loop for silky-smooth scrolling
+  if (window.innerWidth < 768) {
+    drawStaticGrid();
+    window.addEventListener('resize', () => { resize(); drawStaticGrid(); }, { passive: true });
+    return;
+  }
+
+  const count = 20;
   for (let i = 0; i < count; i++) {
     const p = {};
     spawnPacket(p);

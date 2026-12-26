@@ -1,16 +1,18 @@
-import { prefersReduced } from '../utils/dom.js';
+import { prefersReduced, isMobile } from '../utils/dom.js';
 
 let lenis = null;
 
 /**
- * Initialize Lenis smooth scrolling synchronized with GSAP ScrollTrigger.
+ * Initialize Lenis smooth scrolling on desktop only (native hardware-accelerated scroll on touch/mobile).
  */
 export function initScrollEngine() {
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  if (typeof Lenis !== 'undefined') {
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || isMobile();
+
+  if (typeof Lenis !== 'undefined' && !isTouchDevice) {
     lenis = new Lenis({
       duration: prefersReduced ? 0 : 0.7,
       easing: (t) => 1 - Math.pow(1 - t, 3),

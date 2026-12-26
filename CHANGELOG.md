@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [4.0.3] - 2026-12-27
+### Fixed & Performance
+- **`styles/sections/gallery.css`:** Menghapus baris sisa CSS (`content`, `position: absolute`, `width: 6px`, `height: 6px`) di dalam `.gcard-snippet` yang membuat teks deskripsi kartu galeri menumpuk vertikal di kiri atas.
+- **`src/animations/parallax.js`:** Menghapus efek `scale: 0.92` pada `.hero-3d-iframe` dan menambahkan `immediateRender: false` + reset transform di `scrollY < 5` agar tampilan awal/atas tidak mengecil saat halaman di-refresh di localhost.
+- **`src/core/scrollEngine.js`:** Menonaktifkan Lenis pada perangkat sentuh/mobile (`pointer: coarse` / `isMobile()`) sehingga iOS Safari & Android memakai *native hardware-accelerated scrolling*.
+- **`styles/themes/responsive.css`:** Menonaktifkan seluruh `backdrop-filter: blur` pada layar `<= 768px` untuk menghilangkan *offscreen blur pass* berat di iOS & Android.
+- **`src/animations/solarisGrid.js`:** Menggambar grid statis sekali pada layar mobile (`< 768px`) tanpa loop `requestAnimationFrame` terus-menerus.
+- **`pabrik-3d-v6.html`:** Mengatur `dpr = 1`, mematikan *shadow map* real-time di perangkat mobile/low-end (`autoUpdate = false` di desktop), serta memangkas jumlah *instance* pohon/rumah jauh di mobile (`180` pohon & `45` rumah).
+- Cache-busting versi aset diperbarui ke `?v=4.0.3`.
+
 ## [4.0.2] - 2026-12-27
 ### Performance (No visual or animation changes)
 - **`pabrik-3d-v6.html`:** Menambahkan pause offscreen/hidden pada `loop()`, menghapus penulisan `document.body.style.filter`/`background`/DOM text tiap frame dengan *dirty-check*, menggunakan DPR & shadow map adaptif (`1.25` / `1024px` + `PCFShadowMap` pada mobile/CPU rendah), mematikan `castShadow` pada mesh jauh `InstancedMesh` (`many()`), dan melewatkan upload buffer partikel saat PV nonaktif/reduced motion.
