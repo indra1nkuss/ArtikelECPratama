@@ -1,0 +1,89 @@
+/* ===== SCROLL PROGRESS BAR ===== */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--orange), var(--gold-lite));
+  width: 0%; transition: width 0.1s linear;
+}
+
+/* ===== FLOATING CHAPTER NAVIGATOR ===== */
+.floating-nav {
+  position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+  z-index: 990; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  background: rgba(18, 18, 18, 0.72); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 16px 10px; border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.floating-nav.visible {
+  opacity: 1; pointer-events: auto;
+}
+.fnav-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28); cursor: pointer;
+  position: relative; transition: all 0.3s var(--ease);
+}
+.fnav-dot:hover {
+  background: var(--orange-lite); transform: scale(1.35);
+}
+.fnav-dot.active {
+  background: var(--orange); height: 26px; border-radius: 100px;
+  box-shadow: 0 0 12px var(--orange-glow);
+}
+.fnav-tooltip {
+  position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+  background: var(--dark); color: white; font-size: 0.72rem; font-weight: 700;
+  padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+  pointer-events: none; opacity: 0; visibility: hidden;
+  transition: all 0.25s var(--ease);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fnav-tooltip::after {
+  content: ''; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+  border-width: 5px; border-style: solid;
+  border-color: transparent transparent transparent var(--dark);
+}
+.fnav-dot:hover .fnav-tooltip {
+  opacity: 1; visibility: visible; transform: translateY(-50%) translateX(-4px);
+}
+.fnav-top-btn {
+  margin-top: 6px; width: 28px; height: 28px; border-radius: 50%;
+  border: none; background: rgba(232, 102, 10, 0.2); color: var(--orange-lite);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s var(--ease);
+}
+.fnav-top-btn svg { width: 14px; height: 14px; }
+.fnav-top-btn:hover {
+  background: var(--orange); color: white; transform: translateY(-3px);
+}
+
+.sx-scroll-counter {
+  position: fixed;
+  bottom: 28px;
+  left: 32px;
+  z-index: 900;
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.sx-scroll-counter.visible {
+  opacity: 1;
+}
+.sx-counter-val {
+  font-size: 1.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sx-counter-unit { font-size: 0.75rem; opacity: 0.75; }

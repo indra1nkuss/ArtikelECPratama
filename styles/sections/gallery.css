@@ -1,0 +1,168 @@
+﻿
+/* ==============================
+   CHAPTER 5 - GALLERY & DOKUMENTASI
+   ============================== */
+.chapter-gallery {
+  background: var(--white);
+  padding: 120px 0;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.gallery-header-row {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 40px; flex-wrap: wrap; gap: 24px;
+}
+.gallery-header-row .chapter-heading { margin-bottom: 0; }
+.gallery-filters {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.gfilter-btn {
+  padding: 8px 18px; border-radius: 100px; border: 1px solid #E5E3DF;
+  background: transparent; color: var(--gray-txt); font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s var(--ease);
+}
+.gfilter-btn:hover {
+  background: var(--gray-lt); color: var(--dark);
+}
+.gfilter-btn.active {
+  background: var(--dark); color: white; border-color: var(--dark);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* max-content keeps each row at its natural height. With the default `auto`,
+     the grid squashes its rows to fit whenever JS pins its height during the
+     filter transition â€” every card would slide out from under its FLIP offset. */
+  grid-auto-rows: max-content;
+  /* Rows are laid out from the top, so growing the box adds empty space below
+     instead of redistributing it between rows. */
+  align-content: start;
+  gap: 24px;
+}
+.gallery-card {
+  background: var(--white);
+  border: 1px solid #ECEAE6;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  /* Only paint-only properties are transitioned â€” opacity/transform belong to GSAP,
+     a blanket `transition: all` would fight it and make the filter animation stutter. */
+  transition: box-shadow 0.4s var(--ease),
+              border-color 0.4s var(--ease),
+              translate 0.4s var(--ease);
+}
+.gallery-card:hover {
+  /* `translate` is a separate property from `transform`, so the lift does not
+     overwrite the inline transform GSAP writes during reveal/filter tweens. */
+  translate: 0 -6px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.09);
+  border-color: rgba(232,102,10,0.25);
+}
+.gcard-img-wrap {
+  position: relative; width: 100%; height: 230px; overflow: hidden;
+  background: #EAE8E4;
+}
+.gcard-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.gallery-card:hover .gcard-img-wrap img {
+  transform: scale(1.06);
+}
+/* Documents / tall objects (certificates, trophy) â€” show the whole subject instead of cropping it */
+.gcard-img-wrap.is-doc {
+  background: #F2F0EC;
+}
+.gcard-img-wrap.is-doc img {
+  object-fit: contain;
+  padding: 14px;
+  filter: drop-shadow(0 5px 14px rgba(14,14,14,0.12));
+}
+.gallery-card:hover .gcard-img-wrap.is-doc img {
+  transform: scale(1.03);
+}
+.gcard-badge {
+  position: absolute; top: 14px; left: 14px;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 5px 12px; border-radius: 100px;
+  background: rgba(14,14,14,0.75); color: white;
+  backdrop-filter: blur(8px);
+}
+.badge-gold { background: rgba(201,150,42,0.9); color: white; }
+.badge-green { background: rgba(22,163,74,0.9); color: white; }
+.badge-blue { background: rgba(56,189,248,0.85); color: #fff; }
+
+.gcard-zoom-icon {
+  position: absolute; right: 14px; bottom: 14px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(14,14,14,0.6); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(0.8);
+  transition: all 0.3s var(--ease);
+}
+.gcard-zoom-icon svg { width: 16px; height: 16px; }
+.gallery-card:hover .gcard-zoom-icon { opacity: 1; transform: scale(1); }
+
+.gcard-content {
+  padding: 22px 24px; display: flex; flex-direction: column; flex-grow: 1;
+}
+.gcard-meta {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  color: var(--orange); letter-spacing: 0.05em; margin-bottom: 8px;
+}
+.gcard-title {
+  font-size: 1.05rem; font-weight: 800; color: var(--dark);
+  line-height: 1.35; margin-bottom: 8px;
+}
+.gcard-snippet {
+  font-size: 0.84rem; color: var(--gray-txt); line-height: 1.6;
+
+  content: ""; position: absolute; left: 4px; top: 8px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(232,102,10,0.6);
+}
+
+/* Card Sites Pill on Chapter 5 Gallery Grid */
+.gcard-sites-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(14,16,20,0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 100px;
+  z-index: 10;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 900px) {
+  .multigrid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lb-grid-card-media {
+    height: 250px;
+  }
+}
+@media (max-width: 640px) {
+  .lightbox-content { max-height: 94vh; }
+  .lightbox-caption { padding: 18px 20px 24px; }
+  #lightboxTitle { font-size: 1.2rem; }
+  .lightbox-nav-btn { width: 38px; height: 38px; }
+  .lightbox-nav-btn.lb-prev { left: 8px; }
+  .lightbox-nav-btn.lb-next { right: 8px; }
+  .multigrid-2, .multigrid-3, .multigrid-4 {
+    grid-template-columns: 1fr;
+  }
+  .lb-grid-card-media {
+    height: 220px;
+  }
+}

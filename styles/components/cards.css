@@ -1,0 +1,56 @@
+﻿/* =============================================
+   BOLD FRAMED CARDS (DESKTOP & MOBILE)
+   ============================================= */
+.ckpi-card {
+  border: 2px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.ckpi-card:hover {
+  border-color: rgba(232, 102, 10, 0.55) !important;
+}
+.carbon-table-card {
+  border: 2px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38) !important;
+}
+.carbon-table-card.is-scope-active {
+  border-color: #E8660A !important;
+  box-shadow: 0 0 0 1px rgba(232, 102, 10, 0.35), 0 14px 36px rgba(232, 102, 10, 0.16) !important;
+}
+.scope-acc {
+  border: 2px solid rgba(15, 92, 77, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(15, 92, 77, 0.08) !important;
+}
+.scope-acc.is-open {
+  border-color: #E8660A !important;
+  box-shadow: 0 0 0 1px rgba(232, 102, 10, 0.2), 0 18px 40px rgba(15, 92, 77, 0.14) !important;
+}
+.sx-ops-bridge {
+  border: 2px solid rgba(15, 92, 77, 0.22) !important;
+  box-shadow: 0 12px 32px rgba(15, 92, 77, 0.09) !important;
+}
+.tl-card {
+  border: 2px solid rgba(15, 92, 77, 0.2) !important;
+  box-shadow: 0 10px 28px rgba(15, 92, 77, 0.08) !important;
+}
+.tl-card:hover {
+  border-color: #E8660A !important;
+  box-shadow: 0 16px 38px rgba(15, 92, 77, 0.14) !important;
+}
+.tl-card-gold {
+  border: 2px solid rgba(201, 150, 42, 0.48) !important;
+}
+.gallery-card {
+  border: 2px solid rgba(15, 92, 77, 0.2) !important;
+  box-shadow: 0 10px 28px rgba(15, 92, 77, 0.08) !important;
+}
+.gallery-card:hover {
+  border-color: #E8660A !important;
+  box-shadow: 0 20px 44px rgba(15, 92, 77, 0.15) !important;
+}
+.number-block {
+  border: 2px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.number-block:hover {
+  border-color: rgba(240, 200, 74, 0.5) !important;
+}

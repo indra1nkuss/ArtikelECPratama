@@ -1,0 +1,52 @@
+/* Prevent CSS transition fights when GSAP is running */
+.sx-gsap-active .jo-item {
+  transition: none !important;
+}
+
+/* ===== ANIMATION SYSTEM ===== */
+.jo-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.jo-item.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up {
+  opacity: 0; transform: translateY(32px);
+  animation: fadeUp 1s var(--ease) forwards;
+}
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.55s; }
+.delay-3 { animation-delay: 0.8s; }
+.delay-4 { animation-delay: 1.1s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SPOTLIGHT CARD EFFECT ===== */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(232,102,10,0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-pulse-line { animation: none; opacity: 0.5; }
+  .sx-rotating-ring { animation: none; }
+}

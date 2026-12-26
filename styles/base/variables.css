@@ -1,0 +1,26 @@
+﻿/* =============================================
+   ENERGY CONSERVATION - JOURNEY SCROLL DESIGN
+   ============================================= */
+:root {
+  --orange: #E8660A;
+  --orange-lite: #FF9347;
+  --orange-pale: #FFF3EB;
+  --orange-glow: rgba(232,102,10,0.22);
+  --gold: #C9962A;
+  --gold-lite: #F0C84A;
+  --gold-pale: rgba(201,150,42,0.14);
+  --green: #16A34A;
+  --green-lite: #22C55E;
+  --green-pale: rgba(34,197,94,0.12);
+  --dark: #0E0E0E;
+  --dark-2: #161616;
+  --white: #FFFFFF;
+  --off: #F8F7F5;
+  --gray-lt: #F2F1EF;
+  --gray-mid: #9A9A9A;
+  --gray-txt: #5A5A5A;
+  --gray-dark: #2A2A2A;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+

@@ -1,0 +1,69 @@
+﻿/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .pillars-track { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .floating-nav { display: none; }
+  .chapter { padding: 80px 0; }
+  .pillars-track { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .numbers-intro { margin-top: -16px; margin-bottom: 28px; }
+  .timeline-line, .timeline-line-progress { left: 16px; }
+  .tl-item { grid-template-columns: 40px 1fr; }
+  .tl-left .tl-card, .tl-right .tl-card { grid-column: 2; grid-row: 1; padding-left: 20px; padding-right: 16px; text-align: left; }
+  .tl-left .tl-card .tl-tags { justify-content: flex-start; }
+  .tl-left .tl-card .tl-icon { margin-left: 0; }
+  .tl-left .tl-dot, .tl-right .tl-dot { grid-column: 1; grid-row: 1; }
+  .visi-wrap { flex-direction: column; gap: 20px; }
+  .hero-headline { font-size: clamp(3rem, 15vw, 5rem); }
+}
+@media (max-width: 480px) {
+  .numbers-grid { grid-template-columns: 1fr; }
+  .number-block { padding: 32px 24px; }
+  .chapter-number { font-size: 5rem; }
+}
+
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   RESPONSIVE: MOBILE / PORTRAIT
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+@media (max-width: 900px) {
+  .sx-ops-head { margin-bottom: 30px; }
+}
+
+@media (max-width: 768px) {
+  /* Hide rail on mobile */
+  .sx-progress-rail { display: none; }
+  .sx-scroll-counter { bottom: 20px; left: 16px; }
+
+  /* Visual shifts up instead of right on mobile */
+  .sx-visual-frame {
+    width: 88vw;
+    aspect-ratio: 4/3;
+  }
+
+  /* Info block becomes top-center box on mobile */
+  .sx-info-block {
+    left: 50%;
+    top: auto;
+    bottom: 24svh;
+    transform: translateX(-50%);
+    width: min(320px, 88vw);
+  }
+
+  /* Panel columns stack on mobile */
+  .sx-panel-cols { grid-template-columns: 1fr; }
+  .sx-panel-col.col-1,
+  .sx-panel-col.col-2,
+  .sx-panel-col.col-3 { margin-top: 0; }
+
+  /* Giant outline smaller */
+  .sx-giant-outline { font-size: 22vw; }
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   REDUCED MOTION ACCESSIBILITY
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */

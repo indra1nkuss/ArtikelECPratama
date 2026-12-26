@@ -1,0 +1,247 @@
+
+
+/* ==============================
+   CHAPTER 6 - NUMBERS
+   ============================== */
+.chapter-numbers {
+  background: var(--dark-2);
+  padding: 90px 0 60px;
+  align-items: flex-start;
+  flex-direction: column;
+  position: relative;
+}
+.numbers-bg-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,102,10,0.08), transparent);
+}
+.chapter-numbers .chapter-label { color: rgba(255,255,255,0.5); }
+.chapter-numbers .chapter-label::before { background: rgba(255,255,255,0.3); }
+
+.numbers-intro {
+  max-width: 560px;
+  margin: -24px 0 40px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.5);
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.number-block {
+  padding: 48px 32px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s;
+}
+.number-block:hover { background: rgba(255,255,255,0.06); }
+
+.num-value {
+  font-size: 3.5rem; font-weight: 800; color: var(--orange-lite);
+  line-height: 1; margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.08em;
+}
+.num-value .nv-num { font-size: 1em; line-height: 1; }
+.num-value .nv-suffix { font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+.num-gold { color: var(--gold-lite); }
+.num-label {
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  font-weight: 600; margin-bottom: 20px;
+}
+.num-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.num-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-lite)); width: 0%; border-radius: 3px; transition: width 1.2s var(--ease); }
+.gold-bar { background: rgba(201,150,42,0.15); }
+.gold-fill { background: linear-gradient(90deg, var(--gold), var(--gold-lite)); }
+
+/* ==============================
+   CHAPTER 7 - VISI
+   ============================== */
+.chapter-visi {
+  background: var(--white);
+  padding: 120px 0;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.visi-wrap {
+  display: flex; gap: 32px; align-items: flex-start;
+  margin-bottom: 56px;
+}
+.visi-eye-icon { flex-shrink: 0; width: 72px; height: 72px; }
+.visi-eye-icon svg { width: 100%; height: 100%; animation: rotateSlow 20s linear infinite; }
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+.visi-text {
+  font-size: 1.2rem; color: var(--dark);
+  line-height: 1.75; font-style: normal;
+  font-weight: 500;
+}
+.highlight-orange { color: var(--orange); font-weight: 700; }
+
+.misi-title {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.misi-title::before { content: ''; display: block; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
+
+.misi-journey-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.misi-journey-list li {
+  display: flex; align-items: center; gap: 20px;
+  padding: 18px 24px;
+  background: var(--off);
+  font-size: 0.95rem; color: var(--gray-dark);
+  font-weight: 500;
+  border: 1px solid #ECEAE6;
+  transition: all 0.3s;
+}
+.misi-journey-list li:hover { background: var(--orange-pale); border-color: rgba(232,102,10,0.2); transform: translateX(6px); }
+.mj-num {
+  font-size: 0.75rem; font-weight: 800;
+  color: var(--orange); background: var(--orange-pale);
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   CHAPTER 8 - CLOSING
+   ============================== */
+.chapter-closing {
+  min-height: 80vh;
+  background: var(--dark);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+.closing-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.closing-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.18; }
+.closing-veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(14,14,14,0.82), rgba(14,14,14,0.88));
+}
+.closing-body {
+  position: relative; z-index: 5;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 32px;
+  padding: 80px 24px;
+}
+.closing-cert-row {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.closing-cert {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 16px; border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+.closing-cert:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+.closing-cert svg { width: 14px; height: 14px; color: var(--orange-lite); }
+.closing-cert-gold { border-color: rgba(201,150,42,0.3); color: var(--gold-lite); }
+.closing-cert-gold svg { color: var(--gold-lite); }
+.closing-headline {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 800; color: white;
+  line-height: 1.15; letter-spacing: -0.02em;
+}
+.closing-accent {
+  background: linear-gradient(135deg, var(--orange-lite), var(--gold-lite));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.closing-sub {
+  font-size: 1rem; color: rgba(255,255,255,0.5);
+  max-width: 460px; line-height: 1.7;
+}
+
+/* Slide 6 Closing & Animated Energy Conservation Logo Component */
+.slide6-closing-block {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin-top: 48px !important;
+  padding: 36px 20px 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-sizing: border-box !important;
+}
+.closing-logo-wrap {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+  z-index: 10 !important;
+  --gold: #E5C07B;
+  --gold-hi: #FFE2A0;
+  --leaf: #4ade80;
+  --line: rgba(255, 255, 255, 0.16);
+}
+#logo {
+  width: min(36vmin, 180px) !important;
+  height: auto !important;
+  overflow: visible !important;
+  display: block !important;
+  margin: 0 auto 12px !important;
+  filter: drop-shadow(0 0 25px rgba(232, 102, 10, 0.25));
+}
+.closing-brand-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(22px, 3.6vw, 32px) !important;
+  letter-spacing: .02em !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(232, 102, 10, 0.3) !important;
+  margin: 0 !important;
+}
+#swarm {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  transition: opacity 0.8s ease !important;
+}
+.closing-headline {
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 16px 0 12px !important;
+  z-index: 10 !important;
+}
+.closing-accent {
+  background: linear-gradient(135deg, var(--orange-lite), var(--gold-lite));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.closing-sub {
+  font-size: 0.95rem !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  max-width: 580px !important;
+  line-height: 1.7 !important;
+  margin: 0 auto !important;
+  z-index: 10 !important;
+}
+.s {
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}

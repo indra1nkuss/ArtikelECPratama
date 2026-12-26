@@ -1,0 +1,130 @@
+/* =============================================
+   SOLARIS ENERGY GRID THEME (DAYLIGHT SAGE + FOREST TEAL + SOLAR ORANGE)
+   ============================================= */
+.chapter-carbon {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(232, 102, 10, 0.07) 0%, transparent 45%),
+    #0E1718 !important;
+}
+.chapter-numbers {
+  background: #0E1718;
+}
+
+/* Chapter 3: Implementation Scope â€” Daylight Sage-Ivory (Transparent over animated grid) */
+.sx-ops-section {
+  background: rgba(244, 247, 244, 0.72) !important;
+  border-top: 1px solid rgba(15, 92, 77, 0.1);
+}
+.sx-ops-section .chapter-label,
+.chapter-journey .chapter-label,
+.chapter-gallery .chapter-label {
+  color: #0F5C4D;
+}
+.sx-ops-section .chapter-label::before,
+.chapter-journey .chapter-label::before,
+.chapter-gallery .chapter-label::before {
+  background: #0F5C4D;
+}
+.sx-ops-section .chapter-heading,
+.chapter-journey .chapter-heading,
+.chapter-gallery .chapter-heading {
+  color: #0F1F1C;
+}
+.sx-ops-intro {
+  color: #3D524C;
+}
+.scope-acc {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 92, 77, 0.14);
+  box-shadow: 0 4px 18px rgba(15, 92, 77, 0.05);
+}
+.scope-acc.is-open {
+  border-color: rgba(232, 102, 10, 0.45);
+  box-shadow: 0 14px 34px rgba(15, 92, 77, 0.1);
+}
+.scope-acc-name {
+  color: #0F1F1C;
+}
+.scope-desc {
+  color: #3D524C;
+}
+.scope-chip {
+  background: #EDF4F1;
+  border: 1px solid rgba(15, 92, 77, 0.16);
+  color: #0F5C4D;
+}
+.sx-ops-bridge {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 92, 77, 0.14);
+  box-shadow: 0 10px 28px rgba(15, 92, 77, 0.06);
+}
+.sx-ops-bridge-title {
+  color: #0F1F1C;
+}
+.sx-ops-bridge-desc {
+  color: #3D524C;
+}
+
+/* Chapter 4: Journey Timeline â€” Soft Ivory (Transparent over animated grid) */
+.chapter-journey {
+  background: rgba(255, 255, 255, 0.65);
+  border-top: 1px solid rgba(15, 92, 77, 0.1);
+}
+.timeline-line {
+  background: rgba(15, 92, 77, 0.14);
+}
+.tl-dot {
+  background: #94A8A2;
+  border-color: #F4F7F4;
+}
+.tl-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 92, 77, 0.14);
+}
+.tl-card:hover {
+  border-color: rgba(232, 102, 10, 0.4);
+  box-shadow: 0 14px 34px rgba(15, 92, 77, 0.09);
+}
+.tl-card h4 {
+  color: #0F1F1C;
+}
+.tl-card p {
+  color: #3D524C;
+}
+
+/* Chapter 5: Official Gallery â€” Daylight Sage-Ivory */
+.chapter-gallery {
+  background: rgba(244, 247, 244, 0.72);
+  border-top: 1px solid rgba(15, 92, 77, 0.1);
+}
+.gfilter-btn {
+  border-color: rgba(15, 92, 77, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+  color: #2B423D;
+}
+.gfilter-btn:hover {
+  background: #E2ECE8;
+  color: #0F1F1C;
+}
+.gfilter-btn.active {
+  background: #0F5C4D;
+  color: #FFFFFF;
+  border-color: #0F5C4D;
+  box-shadow: 0 6px 18px rgba(15, 92, 77, 0.25);
+}
+.gallery-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 92, 77, 0.14);
+}
+.gallery-card:hover {
+  border-color: rgba(232, 102, 10, 0.42);
+  box-shadow: 0 18px 38px rgba(15, 92, 77, 0.1);
+}
+.gcard-title {
+  color: #0F1F1C;
+}
+.gcard-snippet {
+  color: #3D524C;
+}
+
