@@ -110,7 +110,7 @@ export function initParallaxAndReveals() {
   if (prefersReduced) return;
   const mobile = isMobile();
 
-  // Offscreen 3D WebGL pause for battery & FPS
+  // Offscreen 3D WebGL pause for battery & FPS (always enabled on mobile & desktop)
   const heroSection = document.getElementById('ch-hero');
   const heroIframe = document.querySelector('.hero-3d-iframe');
   if (heroSection && heroIframe && 'IntersectionObserver' in window) {
@@ -123,6 +123,15 @@ export function initParallaxAndReveals() {
       } catch (_) {}
     }, { threshold: 0.02 });
     heroVisObs.observe(heroSection);
+  }
+
+  // On mobile, skip heavy continuous scrub parallax so touch scrolling runs at full native FPS
+  if (mobile) {
+    const heroBrand = document.querySelector('.hero-3d-brand');
+    const heroScrollBtn = document.getElementById('heroScrollHint');
+    gsap.set([heroIframe, heroBrand, heroScrollBtn].filter(Boolean), { clearProps: 'transform,opacity' });
+    gsap.set('.carbon-header, #ch-journey .chapter-heading, .gallery-header-row', { clearProps: 'transform,opacity' });
+    return;
   }
 
   // Hero 3D parallax exit (no scale shrink so Hero never appears small on refresh)

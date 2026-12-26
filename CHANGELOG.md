@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [4.0.5] - 2026-12-27
+### Performance (Mobile iOS & Android Optimization)
+- **`pabrik-3d-v6.html`:** Mengubah `WebGLRenderer` ke `alpha: false` (dengan `scene.background` solid `#6da8c4`), mengaktifkan *backface culling* (`T.FrontSide`) untuk seluruh objek `InstancedMesh` (`many()`), memangkas jumlah awan (`3`), burung (`5`), dan partikel (`160`) di perangkat mobile/low-end, serta membatasi frame rate render loop ke ~30fps yang stabil di `isLowEnd`.
+- **`src/animations/parallax.js`:** Melewatkan animasi `scrub` parallax berat di layar mobile (`<= 768px`) sehingga *touch scrolling* berjalan pada native FPS penuh.
+- **`assets/`:** Kompresi dan *resize* otomatis gambar berukuran besar (maks. `1280px`) tanpa mengubah nama file atau path.
+- Cache-busting versi aset diperbarui ke `?v=4.0.5`.
+
 ## [4.0.3] - 2026-12-27
 ### Fixed & Performance
 - **`styles/sections/gallery.css`:** Menghapus baris sisa CSS (`content`, `position: absolute`, `width: 6px`, `height: 6px`) di dalam `.gcard-snippet` yang membuat teks deskripsi kartu galeri menumpuk vertikal di kiri atas.
