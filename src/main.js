@@ -6,6 +6,7 @@ import { initScopeAccordion } from './features/scopeAccordion.js';
 import { initGalleryFilters } from './features/galleryFilter.js';
 import { initLightbox } from './features/lightbox.js';
 import { initCounters } from './features/counters.js';
+import { initHero3dLoader } from './features/hero3dLoader.js';
 import { initParallaxAndReveals } from './animations/parallax.js';
 import { initSolarisGridBackground } from './animations/solarisGrid.js';
 import { initClosingEnergyLogo } from './animations/closingLogo.js';
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
 
   // Features
+  initHero3dLoader();
   initCarbonPerformanceChart();
   initScopeAccordion();
   initGalleryFilters();

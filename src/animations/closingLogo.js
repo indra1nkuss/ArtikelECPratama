@@ -1,4 +1,4 @@
-import { prefersReduced } from '../utils/dom.js';
+import { prefersReduced, isMobile } from '../utils/dom.js';
 
 /**
  * Animated SVG Energy Conservation logo & particle swarm engine (#logo & #swarm).
@@ -48,7 +48,7 @@ export function initClosingEnergyLogo() {
     .to('#spark', { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(3)' }, 1.4)
     .fromTo('#wordmark', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 1.0);
 
-  if (prefersReduced) {
+  if (prefersReduced || isMobile()) {
     intro.progress(1);
     gsap.set(['#bolt', '#leaf'], { fillOpacity: 1 });
     gsap.set('#bolt-glow', { opacity: 0.6 });

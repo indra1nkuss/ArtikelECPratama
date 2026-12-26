@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [4.1.0] - 2026-12-27
+### Added & Performance (Mobile-First Progressive Enhancement)
+- **`src/features/hero3dLoader.js` & `index.html`:** Menggunakan `data-src` pada `.hero-3d-iframe` sehingga di mobile (`<= 768px`) file WebGL `pabrik-3d-v6.html` (3,38 MB) **sama sekali tidak diunduh atau dijalankan** saat halaman dibuka. Desktop tetap memuat 3D inline otomatis seperti biasa.
+- **Mobile Hero Poster & On-Demand 3D Modal:** Menampilkan `.hero-mobile-poster` ringan berbasis `solar pv.jpeg` dengan metrik utama (`0 tCO₂e` Scope 2 & `6.2 MWp` Solar PV) serta tombol **`Launch 3D Factory`** yang membuka scene 3D fullscreen di `#hero3dModal` dan membebaskan WebGL (`about:blank`) saat ditutup.
+- **`src/animations/parallax.js`:** Mode *Lite Scroll* di mobile (`<= 768px`) tanpa loop `ScrollTrigger` `scrub`, menggunakan `IntersectionObserver` ringan sekali jalan.
+- **`src/animations/closingLogo.js`:** Melewatkan animasi kanvas partikel `#swarm` di mobile dan langsung menampilkan SVG logo bersih.
+- **`styles/themes/responsive.css`:** Meringankan `box-shadow` kartu di layar mobile.
+- Cache-busting versi aset diperbarui ke `?v=4.1.0`.
+
 ## [4.0.5] - 2026-12-27
 ### Performance (Mobile iOS & Android Optimization)
 - **`pabrik-3d-v6.html`:** Mengubah `WebGLRenderer` ke `alpha: false` (dengan `scene.background` solid `#6da8c4`), mengaktifkan *backface culling* (`T.FrontSide`) untuk seluruh objek `InstancedMesh` (`many()`), memangkas jumlah awan (`3`), burung (`5`), dan partikel (`160`) di perangkat mobile/low-end, serta membatasi frame rate render loop ke ~30fps yang stabil di `isLowEnd`.

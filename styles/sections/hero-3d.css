@@ -98,6 +98,171 @@
 .numbers-bg-glow {
   will-change: transform;
 }
+/* Mobile Poster & Fullscreen On-Demand 3D Modal (hidden on desktop) */
+.hero-mobile-poster,
+.hero-3d-modal {
+  display: none;
+}
+
+.hero-3d-modal.is-open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #0b0f14;
+}
+.hero-3d-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+.hero-3d-modal-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100000;
+  background: rgba(14, 15, 18, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .hero-3d-iframe,
+  .hero-3d-brand,
+  .hero-3d-scroll-btn {
+    display: none !important;
+  }
+  .hero-3d-section {
+    min-height: 100svh;
+    height: 100svh;
+    background: #0d1615;
+  }
+  .hero-mobile-poster {
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .hmp-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hmp-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 20, 18, 0.35) 0%,
+      rgba(11, 20, 18, 0.65) 45%,
+      rgba(11, 20, 18, 0.96) 100%
+    );
+  }
+  .hmp-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 28px 22px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hmp-eyebrow {
+    align-self: flex-start;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4ade80;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .hmp-title {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+  .hmp-title span {
+    color: #fb923c;
+  }
+  .hmp-sub {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 34ch;
+  }
+  .hmp-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .hmp-stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hmp-stat strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .hmp-stat span {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .hmp-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .hmp-btn-primary,
+  .hmp-btn-secondary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 999px;
+    padding: 13px 14px;
+    font-family: var(--font);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hmp-btn-primary {
+    background: #E8660A;
+    color: #ffffff;
+    border: none;
+  }
+  .hmp-btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+}
+
 @media (max-width: 700px) {
   .hero-3d-eyebrow {
     font-size: 0.62rem;

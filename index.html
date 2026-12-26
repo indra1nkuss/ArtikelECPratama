@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=4.0.5" />
+  <link rel="stylesheet" href="styles/main.css?v=4.1.0" />
 </head>
 
 <body>
@@ -150,16 +150,17 @@
     <span class="sx-counter-unit">%</span>
   </div>
 
-  <!-- ===== CHAPTER 1: INTERACTIVE 3D FACTORY HERO (pabrik-3d-v6) ===== -->
+  <!-- ===== CHAPTER 1: INTERACTIVE 3D FACTORY HERO (Desktop live 3D / Mobile instant poster + on-demand 3D) ===== -->
   <section class="hero-3d-section" id="ch-hero">
+    <!-- Desktop 3D iframe (src injected by hero3dLoader.js only on desktop > 768px) -->
     <iframe
       class="hero-3d-iframe"
-      src="pabrik-3d-v6.html?v=4.0.5"
+      data-src="pabrik-3d-v6.html?v=4.1.0"
       title="Pabrik Pratama 3D — Energy Conservation"
       allowfullscreen>
     </iframe>
 
-    <!-- Overlay kiri atas & kanan atas terpisah agar tidak menimpa #era (tengah atas) -->
+    <!-- Desktop overlays -->
     <div class="hero-3d-brand">
       <span class="hero-3d-eyebrow">Energy Conservation Dept.</span>
       <span class="hero-3d-hint">Drag to rotate &bull; Ctrl+Scroll to zoom</span>
@@ -170,7 +171,54 @@
         <path d="M12 5v14M19 12l-7 7-7-7" />
       </svg>
     </button>
+
+    <!-- Mobile-only high-impact static hero (0 WebGL overhead on load -> silky 60-120fps scroll) -->
+    <div class="hero-mobile-poster">
+      <img
+        class="hmp-bg"
+        src="assets/scopeimplementasi/solarpvrooftop/solar%20pv.jpeg"
+        alt="Pratama Solar PV Rooftop Facility"
+        fetchpriority="high" />
+      <div class="hmp-scrim" aria-hidden="true"></div>
+      <div class="hmp-content">
+        <span class="hmp-eyebrow">Pratama Group &bull; Sustainability</span>
+        <h1 class="hmp-title">Energy<br /><span>Conservation</span></h1>
+        <p class="hmp-sub">Driving industrial decarbonization through 100% PLN REC electricity, rooftop solar power, and ISO 50001 governance.</p>
+        <div class="hmp-stats">
+          <div class="hmp-stat">
+            <strong>0 tCO₂e</strong>
+            <span>Scope 2 (from 73,149)</span>
+          </div>
+          <div class="hmp-stat">
+            <strong>6.2 MWp</strong>
+            <span>Solar PV Rooftop</span>
+          </div>
+        </div>
+        <div class="hmp-actions">
+          <button type="button" class="hmp-btn-primary" id="launch3dBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Launch 3D Factory</span>
+          </button>
+          <button type="button" class="hmp-btn-secondary" id="mobileExploreBtn">
+            <span>Explore Profile</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- Fullscreen On-Demand 3D Modal (Mobile) -->
+  <div class="hero-3d-modal" id="hero3dModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Interactive 3D Factory">
+    <button type="button" class="hero-3d-modal-close" id="close3dModalBtn" aria-label="Close 3D View">&times; Close 3D</button>
+    <iframe
+      id="hero3dModalIframe"
+      class="hero-3d-modal-iframe"
+      src="about:blank"
+      title="Interactive 3D Factory Fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
 
   <!-- ===== CHAPTER 2.5: CARBON PERFORMANCE CHART ===== -->
   <!-- ===== CHAPTER 2.5: CARBON PERFORMANCE DASHBOARD & CHART ===== -->
@@ -1239,7 +1287,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <script type="module" src="src/main.js?v=4.0.5"></script>
+  <script type="module" src="src/main.js?v=4.1.0"></script>
 </body>
 
 </html>

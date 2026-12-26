@@ -14,6 +14,42 @@ export function clearGalleryRevealTween() {
  * Initialize timeline, gallery reveal, numbers block entrance, and deep multi-layer parallax.
  */
 export function initParallaxAndReveals() {
+  const mobile = isMobile();
+
+  // Lite Scroll Mode for Mobile (<= 768px): zero ScrollTrigger scrub loops!
+  // Uses lightweight one-shot IntersectionObserver for instant, buttery-smooth native scrolling.
+  if (mobile || prefersReduced) {
+    const tlProgress = document.getElementById('timelineProgress');
+    if (tlProgress) {
+      tlProgress.style.transform = 'translateX(-50%) scaleY(1)';
+    }
+    const revealTargets = document.querySelectorAll('.tl-item, .gallery-card, .number-block');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+            if (el.classList.contains('tl-item')) el.classList.add('tl-active');
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealTargets.forEach(el => {
+        if (el.classList.contains('tl-item')) el.classList.add('tl-active');
+        obs.observe(el);
+      });
+    } else {
+      revealTargets.forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+        if (el.classList.contains('tl-item')) el.classList.add('tl-active');
+      });
+    }
+    return;
+  }
+
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
   // Timeline progress & card entrance
@@ -108,7 +144,6 @@ export function initParallaxAndReveals() {
   }
 
   if (prefersReduced) return;
-  const mobile = isMobile();
 
   // Offscreen 3D WebGL pause for battery & FPS (always enabled on mobile & desktop)
   const heroSection = document.getElementById('ch-hero');
