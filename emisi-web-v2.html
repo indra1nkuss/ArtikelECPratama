@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emission Matrix 2019–2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #060D14;
+      color: #EAF1F6;
+      padding: 32px 16px
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -1;
+      pointer-events: none
+    }
+
+    body::before {
+      background: radial-gradient(circle at 25% 30%, #0E7C6655, transparent 35%), radial-gradient(circle at 75% 65%, #2456C955, transparent 38%), radial-gradient(circle at 70% 20%, #C2571A33, transparent 28%);
+      animation: aurora 18s ease-in-out infinite alternate
+    }
+
+    body::after {
+      background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+      background-size: 44px 44px
+    }
+
+    @keyframes aurora {
+      to {
+        transform: translate(6%, -5%) rotate(8deg)
+      }
+    }
+
+    main {
+      max-width: 1180px;
+      margin: auto
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 800
+    }
+
+    .v {
+      border: 1px solid #34D39966;
+      color: #5EEAB0;
+      background: #34D3991a;
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0
+    }
+
+    button {
+      position: relative;
+      overflow: hidden;
+      font: 600 14px 'Plus Jakarta Sans', sans-serif;
+      color: #EAF1F6;
+      background: #ffffff0d;
+      border: 1px solid #ffffff26;
+      border-radius: 10px;
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), background .28s ease, border-color .28s ease, box-shadow .32s ease, color .25s ease
+    }
+
+    button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .24) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #ffffff1a;
+      border-color: #5EEAB077;
+      box-shadow: 0 8px 20px -6px rgba(94, 234, 176, .28)
+    }
+
+    button:hover::after {
+      transform: translateX(120%)
+    }
+
+    button:active {
+      transform: translateY(0) scale(.96)
+    }
+
+    button[aria-pressed=true] {
+      background: linear-gradient(135deg, #F3F8FA, #C9F7E4);
+      color: #060D14;
+      border-color: #5EEAB0;
+      box-shadow: 0 6px 22px -4px rgba(94, 234, 176, .48), 0 0 0 1px rgba(94, 234, 176, .35)
+    }
+
+    button:focus-visible {
+      outline: 3px solid #5EEAB0
+    }
+
+    section {
+      --c: #FF9A4D;
+      background: linear-gradient(150deg, #ffffff12, #ffffff05);
+      backdrop-filter: blur(14px);
+      border: 1px solid #ffffff1f;
+      border-top: 3px solid var(--c);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      animation: masuk .6s both;
+      transition: box-shadow .3s, transform .3s
+    }
+
+    section:hover {
+      box-shadow: 0 14px 50px -18px var(--c);
+      transform: translateY(-3px)
+    }
+
+    @keyframes masuk {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+    }
+
+    .h {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      color: #9FB0BC;
+      font-size: 13px
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--c)
+    }
+
+    .x {
+      overflow-x: auto
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: center
+    }
+
+    th,
+    td {
+      padding: 15px 8px;
+      border-bottom: 1px solid #ffffff14;
+      transition: background .2s
+    }
+
+    th:first-child {
+      text-align: left;
+      padding-left: 16px;
+      color: #C4D1DA
+    }
+
+    thead th {
+      background: #ffffff0f;
+      font-weight: 800
+    }
+
+    thead th:first-child {
+      border-radius: 12px 0 0 0
+    }
+
+    thead th:last-child {
+      border-radius: 0 12px 0 0
+    }
+
+    .u {
+      font-size: 12px;
+      color: #7F919E
+    }
+
+    .base small {
+      display: block;
+      color: var(--c)
+    }
+
+    .a td {
+      font-weight: 800;
+      font-size: 17px
+    }
+
+    .ok,
+    .no {
+      display: inline-block;
+      border-radius: 8px;
+      padding: 4px 10px
+    }
+
+    .ok {
+      background: #34D39922;
+      color: #5EEAB0
+    }
+
+    .no {
+      background: #FB71851f;
+      color: #FF9BA8
+    }
+
+    .on {
+      background: #ffffff17
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      body::before {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    .sky {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      color: #EAF1F6;
+      border: 1px solid #ffffff26;
+      box-shadow: 0 20px 50px -24px #000;
+      transition: background-color 1s cubic-bezier(.22, 1, .36, 1), box-shadow .6s ease
+    }
+
+    .sky::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5EEAB0, #4CC3F7, #FF9A4D, transparent);
+      background-size: 200% 100%;
+      animation: energySweep 6s linear infinite;
+      opacity: .75;
+      pointer-events: none
+    }
+
+    @keyframes energySweep {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    .sky-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px
+    }
+
+    .sky svg {
+      width: 100%;
+      max-height: 310px;
+      min-width: 580px;
+      display: block;
+      font: 600 13px 'Plus Jakarta Sans', sans-serif;
+      fill: #EAF1F6
+    }
+
+    .sky p {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      flex: 1 1 280px;
+      line-height: 1.35
+    }
+
+    .sky p.pop {
+      animation: infoPop .38s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    @keyframes infoPop {
+      from {
+        opacity: .25;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .sky button {
+      color: #EAF1F6;
+      border-color: #5EEAB088;
+      background: rgba(94, 234, 176, .12);
+      padding: 7px 14px;
+      font-size: 13px
+    }
+
+    .sky button.playing {
+      background: linear-gradient(135deg, #5EEAB0, #34D399);
+      color: #060D14;
+      border-color: #5EEAB0;
+      box-shadow: 0 0 22px rgba(94, 234, 176, .5);
+      animation: playPulse 1.5s ease-in-out infinite
+    }
+
+    @keyframes playPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 14px rgba(94, 234, 176, .4)
+      }
+
+      50% {
+        box-shadow: 0 0 26px rgba(94, 234, 176, .75)
+      }
+    }
+
+    .cb {
+      cursor: pointer;
+      transition: opacity .45s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .cb:hover {
+      opacity: .92 !important
+    }
+
+    .beam {
+      opacity: 0;
+      transition: opacity .45s ease
+    }
+
+    .cb.aktif .beam {
+      opacity: 1
+    }
+
+    .tubuh {
+      transition: height .85s cubic-bezier(.22, 1, .36, 1), y .85s cubic-bezier(.22, 1, .36, 1), filter .4s ease
+    }
+
+    .cb.aktif .tubuh {
+      filter: drop-shadow(0 0 12px var(--barGlow, rgba(94, 234, 176, .45)))
+    }
+
+    .cap {
+      transition: y .85s cubic-bezier(.22, 1, .36, 1), opacity .4s ease
+    }
+
+    .tgt {
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .eco {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ecoFloat 2.8s ease-in-out infinite
+    }
+
+    @keyframes ecoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 6px rgba(94, 234, 176, .45))
+      }
+
+      50% {
+        transform: translateY(-5px) scale(1.08);
+        filter: drop-shadow(0 0 14px rgba(94, 234, 176, .85))
+      }
+    }
+
+    .eco-ring {
+      fill: none;
+      stroke: #5EEAB0;
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ecoRing 2.6s cubic-bezier(.22, 1, .36, 1) infinite
+    }
+
+    @keyframes ecoRing {
+      0% {
+        transform: scale(.65);
+        opacity: .75
+      }
+
+      100% {
+        transform: scale(1.65);
+        opacity: 0
+      }
+    }
+
+    .asap {
+      fill: #4B4B4F;
+      animation: naik 3s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    @keyframes naik {
+      from {
+        transform: scale(.5);
+        opacity: .75
+      }
+
+      to {
+        transform: translate(22px, -80px) scale(1.8);
+        opacity: 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .asap {
+        animation: none;
+        opacity: .5
+      }
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    main {
+      max-width: 1200px;
+      width: 100%
+    }
+
+    section {
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      border-radius: 16px
+    }
+
+    .h {
+      margin-bottom: 10px;
+      font-size: 12.5px
+    }
+
+    h2 {
+      font-size: 16px
+    }
+
+    table {
+      min-width: 680px
+    }
+
+    th,
+    td {
+      font-size: 13.5px;
+      padding: 9px 8px
+    }
+
+    .a td {
+      font-size: 15px
+    }
+
+    .ok,
+    .no {
+      padding: 2px 8px;
+      font-size: 14px
+    }
+
+    .hero {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 0 14px
+    }
+
+    .hero header h1 {
+      font-size: clamp(22px, 2.8vw, 34px);
+      max-width: none;
+      line-height: 1.15
+    }
+
+    nav {
+      margin: 0;
+      gap: 8px
+    }
+
+    nav button {
+      padding: 8px 14px;
+      font-size: 13px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    @media(max-width:960px) {
+      .stats {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
+      }
+    }
+
+    .stats .stat-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #0B1A26cc;
+      border: 1px solid #ffffff1f;
+      color: #9FB0BC;
+      font-size: 12px;
+      transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .stats .stat-card.is-focus {
+      border-color: rgba(94, 234, 176, .55);
+      box-shadow: 0 8px 24px -10px rgba(94, 234, 176, .35)
+    }
+
+    .stats .stat-card.is-accent {
+      background: linear-gradient(155deg, rgba(16, 42, 54, .92), rgba(11, 26, 38, .92));
+      border-color: rgba(76, 195, 247, .35)
+    }
+
+    .stats b {
+      display: block;
+      font-size: 24px;
+      line-height: 1.15;
+      margin: 3px 0;
+      color: #5EEAB0;
+      transition: color .3s ease
+    }
+
+    .stats b.up {
+      color: #FF9BA8
+    }
+
+    .stats b.flat {
+      color: #EAF1F6
+    }
+
+    .stats b.base-val {
+      color: #4CC3F7
+    }
+
+    .lapis {
+      position: fixed;
+      left: -60px;
+      right: -60px;
+      pointer-events: none;
+      z-index: -1;
+      will-change: transform
+    }
+
+    .bintang {
+      top: 0;
+      height: 220vh;
+      background-image: radial-gradient(#ffffff88 1px, transparent 1.5px), radial-gradient(#5EEAB066 1.5px, transparent 2px);
+      background-size: 90px 110px, 170px 190px
+    }
+
+    .kota {
+      bottom: -90px;
+      height: 38vh;
+      background: #0C2231;
+      clip-path: polygon(0 100%, 0 55%, 8% 55%, 8% 30%, 11% 30%, 11% 55%, 22% 55%, 27% 40%, 32% 55%, 32% 45%, 45% 45%, 45% 15%, 48% 15%, 48% 60%, 62% 60%, 62% 38%, 74% 38%, 74% 62%, 83% 62%, 83% 22%, 86% 22%, 86% 50%, 100% 50%, 100% 100%)
+    }
+
+    .bukit {
+      bottom: -110px;
+      height: 28vh;
+      background: #08161F;
+      clip-path: polygon(0 100%, 0 60%, 15% 35%, 32% 65%, 50% 30%, 68% 68%, 85% 40%, 100% 62%, 100% 100%)
+    }
+
+    .asap {
+      fill: #C3CBD1
+    }
+
+    .muncul {
+      opacity: 0;
+      translate: 0 60px;
+      transition: opacity .8s, translate .8s
+    }
+
+    .muncul.tampak {
+      opacity: 1;
+      translate: 0 0
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .muncul {
+        opacity: 1;
+        translate: none
+      }
+    }
+
+    @media(max-width:768px) {
+      section {
+        backdrop-filter: none
+      }
+
+      body::before {
+        animation: none
+      }
+    }
+
+    body {
+      min-height: 0;
+      overflow-x: hidden;
+      padding: 18px 16px
+    }
+
+    .bintang {
+      height: 100%
+    }
+
+    .kota {
+      height: 260px
+    }
+
+    .bukit {
+      height: 190px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="lapis bintang" data-v="-0.12"></div>
+  <div class="lapis kota" data-v="-0.03"></div>
+  <div class="lapis bukit" data-v="-0.055"></div>
+  <main>
+    <div class="hero">
+      <header>
+        <h1>Official Target &amp; Actual Emission Matrix (tCO₂e)</h1><span class="v">Verified • 2019 Baseline</span>
+      </header>
+      <nav aria-label="Filter scope"><button data-f="all" aria-pressed="true">All</button><button data-f="0">🔥 Scope
+          1</button><button data-f="1">⚡ Scope 2</button><button data-f="2">Σ Total</button></nav>
+      <div class="stats">
+        <div class="stat-card" id="st0"><span class="st-top">Scope 1, 2019 → 2025</span><b id="stv0">−24.1%</b><span class="st-sub">reduction</span></div>
+        <div class="stat-card" id="st1"><span class="st-top">Scope 2, 2019 → 2025</span><b id="stv1">−100%</b><span class="st-sub">reduction (market-based, PLN REC)</span></div>
+        <div class="stat-card" id="st2"><span class="st-top">Total, 2019 → 2025</span><b id="stv2">−89.8%</b><span class="st-sub">reduction</span></div>
+        <div class="stat-card is-accent" id="stBase"><span class="st-top">Baseline 2019 • Total (S1+S2)</span><b class="base-val" id="stvBase">84.558</b><span class="st-sub" id="stBaseSub">tCO₂e baseline</span></div>
+        <div class="stat-card is-accent" id="stDrop"><span class="st-top">Penurunan • Total (2025)</span><b id="stvDrop">−75.896</b><span class="st-sub" id="stDropSub">tCO₂e vs 2019 (8.662 actual)</span></div>
+      </div>
+    </div>
+    <div class="sky" id="sky">
+      <div class="sky-top"><button id="play">▶ Play the journey</button>
+        <p id="info" aria-live="polite"></p>
+      </div>
+      <div class="x"><svg id="g" viewBox="0 0 960 285"></svg></div>
+    </div>
+    <div id="m"></div>
+  </main>
+  <script>
+    const Y = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
+    const A = [11409, 10024, 12862, 11673, 9853, 9556, 8662], T = [11409, 10929, 10450, 9971, 9971, 9013, 8534];
+    const B = [73149, 60893, 85084, 54619, 55264, 0, 0], U = [73149, 70077, 67005, 63932, 60860, 57788, 54715];
+    const TA = [84558, 70917, 97946, 66292, 65116, 9556, 8662], TT = [84558, 81006, 77455, 73903, 70831, 66801, 63249];
+    const D = [
+      ["🔥 Scope 1 — Direct Emissions", "Fuel Consumption &amp; Stationary Combustion", "#FF9A4D", T, A],
+      ["⚡ Scope 2 — Indirect Emissions (Market-Based)", "Grid Electricity • 100% Renewable via PLN REC (2024 &amp; 2025)", "#4CC3F7", U, B],
+      ["Σ Total — Scope 1 + Scope 2", "Combined emissions", "#5EEAB0", TT, TA]];
+    const f = n => n.toLocaleString("id-ID");
+    const row = (l, fn, c = "") => `<tr class="${c}"><th scope="row">${l}</th>${Y.map((_, j) => `<td>${fn(j)}</td>`).join("")}</tr>`;
+    document.getElementById("m").innerHTML = D.map(([n, k, c, t, a], s) => `<section data-s="${s}" style="--c:${c};animation-delay:${s * .12}s"><div class="h"><h2>${n}</h2><span>${k}</span></div><div class="x"><table>
+<thead><tr><th>Year</th>${Y.map((y, j) => `<th class="${j ? "" : "base"}">${y}${j ? "" : "<small>(Baseline)</small>"}</th>`).join("")}</tr></thead><tbody>
+${row("Unit", () => "tCO₂e", "u")}${row("Target", j => f(t[j]))}${row("Actual", j => j ? `<span class="${a[j] <= t[j] ? "ok" : "no"}">${a[j] <= t[j] ? "✓" : "▲"} ${f(a[j])}</span>` : f(a[j]), "a")}
+${row("Variance", j => (a[j] > t[j] ? "+" : a[j] < t[j] ? "−" : "") + f(Math.abs(a[j] - t[j])), "u")}</tbody></table></div></section>`).join("");
+
+    document.querySelectorAll("table").forEach(t => {
+      const sorot = e => { const c = e.target.closest("td,th"); if (!c || !c.cellIndex) return; t.querySelectorAll("tr").forEach(r => [...r.cells].forEach((x, n) => x.classList.toggle("on", n === c.cellIndex))) };
+      t.onpointerover = sorot; t.onclick = sorot
+    });
+    const tombol = document.querySelectorAll("[data-f]");
+    tombol.forEach(b => b.onclick = () => {
+      tombol.forEach(x => x.setAttribute("aria-pressed", x === b));
+      let vis = 0;
+      document.querySelectorAll("section").forEach(s => {
+        const show = b.dataset.f === "all" || b.dataset.f === s.dataset.s;
+        s.hidden = !show;
+        if (show) {
+          s.style.animation = "none";
+          void s.offsetWidth;
+          s.style.animation = `masuk .48s cubic-bezier(.22,1,.36,1) ${vis * 0.08}s both`;
+          vis++;
+        }
+      });
+    });
+
+    const GRADS = [
+      ["#FF9A4D", "#A84422", "rgba(255,154,77,.45)"],
+      ["#4CC3F7", "#14537A", "rgba(76,195,247,.45)"],
+      ["#5EEAB0", "#135D4B", "rgba(94,234,176,.45)"]
+    ];
+    let k = 2, i = 6, timer; const $ = id => document.getElementById(id), G = $("g");
+    G.innerHTML = `<defs>
+      <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop id="gTop" offset="0%" stop-color="#5EEAB0"/><stop id="gBot" offset="100%" stop-color="#135D4B"/></linearGradient>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAB0" stop-opacity="0"/><stop offset="50%" stop-color="#5EEAB0" stop-opacity=".14"/><stop offset="100%" stop-color="#5EEAB0" stop-opacity=".02"/></linearGradient>
+    </defs>` + Y.map((v, j) => { const x = 84 + j * 132; return `<g class="cb" tabindex="0" role="button"><rect x="${x - 58}" width="116" height="285" fill="transparent"/><rect class="beam" x="${x - 42}" y="18" width="84" height="220" rx="10" fill="url(#beamGrad)"/><g class="puff"></g><rect class="tubuh" x="${x - 22}" width="44" y="238" height="0" rx="6" fill="url(#barGrad)"/><rect class="cap" x="${x - 22}" width="44" y="238" height="4" rx="2" fill="#FFFFFF" opacity=".65"/><g class="tgt"><path d="M${x - 38} 0H${x + 38}" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/></g><text class="n" x="${x}" y="258" text-anchor="middle"></text><text x="${x}" y="276" text-anchor="middle">${v}</text></g>` }).join("") + `<rect y="238" width="960" height="4" rx="2" fill="#EAF1F6" opacity=".85"/>`;
+    const cb = [...G.querySelectorAll(".cb")];
+    function bangun(stagger = false) {
+      const t = D[k][3], a = D[k][4], h = v => v / Math.max(...t, ...a) * 165;
+      const [cTop, cBot, cGlow] = GRADS[k];
+      $("gTop").setAttribute("stop-color", cTop);
+      $("gBot").setAttribute("stop-color", cBot);
+      $("sky").style.setProperty("--barGlow", cGlow);
+      cb.forEach((g, j) => {
+        const x = 84 + j * 132, H = h(a[j]), R = g.querySelector(".tubuh"), C = g.querySelector(".cap"), T = g.querySelector(".tgt");
+        const delay = stagger ? `${j * 45}ms` : "0ms";
+        R.style.transitionDelay = C.style.transitionDelay = T.style.transitionDelay = delay;
+        R.style.height = H + "px"; R.style.y = 238 - H + "px";
+        C.style.y = 238 - H + "px"; C.style.opacity = a[j] ? ".7" : "0";
+        T.style.transform = `translateY(${238 - h(t[j])}px)`; g.querySelector(".n").textContent = f(a[j]);
+        g.querySelector(".puff").innerHTML = a[j] ? [0, 1, 2].map(n => `<circle class="asap" cx="${x}" cy="${230 - H}" r="${6 + H / 30}" style="animation-delay:-${n}s"/>`).join("") : `<circle class="eco-ring" cx="${x}" cy="208" r="14"/><text class="eco" x="${x}" y="216" text-anchor="middle" font-size="26">🌱</text>`;
+        g.setAttribute("aria-label", `${Y[j]}: actual ${f(a[j])}, target ${f(t[j])}`)
+      }); pilih(i)
+    }
+    const animMap = new WeakMap();
+    const diamStats = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function tweenVal(el, target, fmtFn) {
+      const prev = Number(el.dataset.cur ?? target);
+      el.dataset.cur = target;
+      if (diamStats || Math.abs(prev - target) < 0.01) { el.textContent = fmtFn(target); return; }
+      const id = (animMap.get(el) || 0) + 1; animMap.set(el, id);
+      const t0 = performance.now(), dur = 360;
+      const step = now => {
+        if (animMap.get(el) !== id) return;
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtFn(prev + (target - prev) * e);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    function updateStats() {
+      const yr = Y[i];
+      const scList = [
+        { id: 0, label: "Scope 1", arr: A, subOk: "reduction" },
+        { id: 1, label: "Scope 2", arr: B, subOk: "reduction (market-based, PLN REC)" },
+        { id: 2, label: "Total", arr: TA, subOk: "reduction" }
+      ];
+      scList.forEach(s => {
+        const card = $("st" + s.id), valEl = $("stv" + s.id);
+        const top = card.querySelector(".st-top"), sub = card.querySelector(".st-sub");
+        card.classList.toggle("is-focus", s.id === k);
+        top.textContent = i ? `${s.label}, 2019 → ${yr}` : `${s.label}, 2019 (Baseline)`;
+        const pct = ((s.arr[i] - s.arr[0]) / s.arr[0]) * 100;
+        valEl.className = i === 0 ? "flat" : (pct > 0 ? "up" : "");
+        sub.textContent = i === 0 ? "baseline year" : (pct > 0 ? "above baseline" : s.subOk);
+        tweenVal(valEl, pct, v => {
+          if (Math.abs(v) < 0.05) return "0%";
+          return (v > 0 ? "+" : "−") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%";
+        });
+      });
+      const scopeShort = ["Scope 1", "Scope 2", "Total (S1+S2)"][k];
+      const activeArr = D[k][4];
+      const baseVal = activeArr[0], curVal = activeArr[i], diff = baseVal - curVal;
+      $("stBase").querySelector(".st-top").textContent = `Baseline 2019 • ${scopeShort}`;
+      $("stBaseSub").textContent = `tCO₂e (${Y[0]} baseline)`;
+      tweenVal($("stvBase"), baseVal, v => f(Math.round(v)));
+      const dropCard = $("stDrop"), dropVal = $("stvDrop");
+      dropCard.querySelector(".st-top").textContent = `${diff < 0 ? "Kenaikan" : "Penurunan"} • ${scopeShort} (${yr})`;
+      dropVal.className = i === 0 || diff === 0 ? "flat" : (diff < 0 ? "up" : "");
+      $("stDropSub").textContent = i === 0 ? "tCO₂e (baseline year)" : (diff < 0 ? `tCO₂e above 2019 (${f(curVal)} actual)` : `tCO₂e vs 2019 (${f(curVal)} actual)`);
+      tweenVal(dropVal, diff, v => {
+        const r = Math.round(v);
+        if (r === 0) return "0";
+        return (r > 0 ? "−" : "+") + f(Math.abs(r));
+      });
+    }
+    function pilih(j) {
+      i = j; const t = D[k][3], a = D[k][4], d = a[i] - t[i], r = a[i] / Math.max(...a);
+      $("sky").style.backgroundColor = `rgb(${[16, 52, 74].map((v, n) => Math.round(v + ([62, 42, 34][n] - v) * r))})`;
+      cb.forEach((g, n) => {
+        g.style.opacity = n === i ? 1 : .42;
+        g.classList.toggle("aktif", n === i);
+      });
+      const info = $("info");
+      info.textContent = `${["Scope 1", "Scope 2", "Total Scope 1 + 2"][k]}, ${Y[i]}: ${f(a[i])} tCO₂e. ` + (i ? (d > 0 ? `▲ ${f(d)} above target.` : `✓ Target met, ${f(-d)} below.`) : "Baseline year.") + " Dashed line = target.";
+      info.classList.remove("pop"); void info.offsetWidth; info.classList.add("pop");
+      document.querySelectorAll("tr").forEach(tr => [...tr.cells].forEach((c, n) => c.classList.toggle("on", n === i + 1)));
+      updateStats();
+    }
+    function stop() { clearInterval(timer); timer = 0; $("play").textContent = "▶ Play the journey"; $("play").classList.remove("playing") }
+    $("play").onclick = () => { if (timer) return stop(); pilih(0); $("play").textContent = "⏸ Pause"; $("play").classList.add("playing"); timer = setInterval(() => { pilih(Math.min(i + 1, 6)); if (i === 6) stop() }, 1500) };
+    cb.forEach((g, j) => { g.onclick = () => { stop(); pilih(j) }; g.onkeydown = e => { if (e.key === "Enter") g.onclick() } });
+    tombol.forEach(b => b.addEventListener("click", () => { k = b.dataset.f === "all" ? 2 : +b.dataset.f; bangun(true) }));
+    bangun(true);
+  </script>
+  <script>
+    (() => {
+      const diam = matchMedia("(prefers-reduced-motion: reduce)").matches, L = [...document.querySelectorAll(".lapis")];
+      let mx = 0, antre = false, gulir = 0;
+      addEventListener("scroll", () => { gulir = scrollY; minta() }, { passive: true });
+      const kirim = () => {
+        const m = document.querySelector("main");
+        const h = Math.ceil(Math.max(m.scrollHeight, m.offsetHeight) + 96);
+        parent.postMessage({ emisiTinggi: h }, "*");
+      };
+      new ResizeObserver(kirim).observe(document.querySelector("main"));
+      addEventListener("load", kirim);
+      setTimeout(kirim, 250);
+      setTimeout(kirim, 900);
+      document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => setTimeout(kirim, 60)));
+      const gerak = () => { antre = false; L.forEach(e => { const v = +e.dataset.v, maks = e.classList.contains("bintang") ? 400 : 80; e.style.transform = `translate(${mx * v * 200}px,${Math.max(-maks, gulir * v)}px)` }) };
+      const minta = () => { if (!antre) { antre = true; requestAnimationFrame(gerak) } };
+      if (!diam) { addEventListener("message", e => { if (e.source === parent && typeof e.data.emisiGulir === "number") { gulir = Math.max(0, e.data.emisiGulir); minta() } }); addEventListener("scroll", minta, { passive: true }); addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; minta() }) }
+      // Keep chart and all tables always visible inside embedded auto-height iframe
+      document.querySelectorAll(".sky,section").forEach(e => { e.classList.add("muncul", "tampak"); });
+    })();
+  </script>
+</body>
+
+</html>

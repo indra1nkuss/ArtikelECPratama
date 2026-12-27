@@ -14,7 +14,7 @@ export function initHero3dLoader() {
   const modal = document.getElementById('hero3dModal');
   const modalIframe = document.getElementById('hero3dModalIframe');
   const closeBtn = document.getElementById('close3dModalBtn');
-  const sceneUrl = (inlineIframe && inlineIframe.getAttribute('data-src')) || 'pabrik-3d-v6.html?v=4.1.0';
+  const sceneUrl = (inlineIframe && inlineIframe.getAttribute('data-src')) || 'pabrik-3d-v6.html?v=4.2.5';
 
   if (!isMobile()) {
     if (inlineIframe && !inlineIframe.getAttribute('src')) {

@@ -1,7 +1,7 @@
 import { initScrollReveal, initSpotlight } from './utils/dom.js';
 import { initScrollEngine } from './core/scrollEngine.js';
 import { initNavigation } from './core/navigation.js';
-import { initCarbonPerformanceChart } from './features/carbonChart.js';
+import { initEmisiEmbed } from './features/emisiEmbed.js';
 import { initScopeAccordion } from './features/scopeAccordion.js';
 import { initGalleryFilters } from './features/galleryFilter.js';
 import { initLightbox } from './features/lightbox.js';
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Features
   initHero3dLoader();
-  initCarbonPerformanceChart();
+  initEmisiEmbed();
   initScopeAccordion();
   initGalleryFilters();
   initLightbox();

@@ -1,5 +1,46 @@
 # CHANGELOG
 
+## [4.2.5] - 2026-12-27
+### Fixed (3D Factory Tour & IR Info)
+- **`pabrik-3d-v6.html`:** Memperbarui keterangan Gedung IR (`info.pv`) ketika diklik agar fokus menjelaskan kapasitas **Solar PV 1.6 MWp** dan **PLN REC** tanpa narasi JX.
+- **`pabrik-3d-v6.html`:** Menambahkan langkah zoom kamera khusus ke **Plant IR** (`view(.35, .78, 155, X(1190), Z(700))`) pada mode **Start Tour** sebelum menuju Plant JX dan pembangkit listrik.
+- **`pabrik-3d-v6.html`:** Menghentikan timer **Start Tour** secara otomatis jika tombol era (`Coal Baseline` / `Geothermal / REC`) diklik di tengah tur agar kamera dan status era tidak saling menimpa.
+- Cache-busting `pabrik-3d-v6.html` diperbarui ke `?v=4.2.5` di `index.html` dan `src/features/hero3dLoader.js`.
+
+## [4.2.4] - 2026-12-27
+### Real-Time KPI & Baseline/Penurunan Cards
+- **`emisi-web-v2.html`:** Mengubah 3 kartu persentase (`.stats`) menjadi **real-time** mengikuti tahun yang dipilih/diputar (`2019 → Y[i]`) serta menyorot kartu scope yang aktif sesuai tombol filter (`All`, `🔥 Scope 1`, `⚡ Scope 2`, `Σ Total`).
+- **`emisi-web-v2.html`:** Menambahkan 2 kotak KPI baru (**Baseline 2019** dan **Penurunan / Kenaikan tCO₂e**) dalam satu baris 5-kolom yang angkanya otomatis menyesuaikan tombol scope yang dipilih dan tahun aktif secara real-time.
+- Cache-busting `emisi-web-v2.html` diperbarui ke `?v=4.2.4`.
+
+## [4.2.3] - 2026-12-27
+### Animations & Polish
+- **`emisi-web-v2.html`:** Menambahkan animasi elegan dan bertenaga pada grafik dan tombol perpindahan:
+  - Tombol filter & `#play` kini memiliki efek *light sheen sweep*, *tactile spring* (`cubic-bezier(.22, 1, .36, 1)`), *ambient glow* aktif, serta *pulse* saat mode perjalanan (`Play`) berjalan.
+  - Grafik SVG dilengkapi gradien warna dinamis per-scope (`Scope 1` amber, `Scope 2` cyan, `Total` emerald), *glow* spotlight vertikal pada tahun aktif, transisi tinggi bar ber-stagger (`45ms`/kolom), animasi *energy sweep* di tepi atas `.sky`, serta efek *floating glow & halo ring* pada ikon `🌱` nol-emisi (`2024–2025`).
+  - Perpindahan filter memicu animasi masuk berurutan (*stagger reveal*) pada tabel dan transisi teks `#info`.
+- Cache-busting `emisi-web-v2.html` diperbarui ke `?v=4.2.3`.
+
+## [4.2.2] - 2026-12-27
+### UI/UX Sizing
+- **`emisi-web-v2.html`:** Menyesuaikan proporsi header, kartu KPI (`.stats`), kotak grafik interaktif (`.sky` + `viewBox="0 0 960 285"`, `max-height: 310px`), dan tabel matriks agar tampilan header + KPI + grafik muat nyaman dalam 1 layar penuh tanpa terasa terlalu besar atau memanjang ke bawah.
+- **`styles/themes/solaris.css`:** Merapatkan padding `.chapter-carbon` (`12px 0`) dan menurunkan `min-height` `.emisi-embed-frame` ke `540px`.
+- Cache-busting `emisi-web-v2.html` diperbarui ke `?v=4.2.2`.
+
+## [4.2.1] - 2026-12-27
+### Fixed & Data Sync
+- **`emisi-web-v2.html`:** Memperbaiki tabel Scope 1, Scope 2, dan Total Emisi yang sebelumnya tersembunyi (`.muncul` tidak terpicu oleh `IntersectionObserver` di dalam `iframe` `scrolling="no"`), dengan langsung mengaktifkan `.muncul.tampak` dan memperbarui perhitungan tinggi `kirim()`.
+- **`emisi-web-v2.html`:** Menyelaraskan angka emisi aktual & target (`TA` & `TT`) secara eksplisit dengan data akurat dari `src/config/carbonData.js` (termasuk Total 2023 Aktual `65.116 tCO₂e` dan Target `70.831 tCO₂e`).
+- **`src/features/emisiEmbed.js`:** Menambahkan fallback `load` same-origin untuk mengukur tinggi `<main>` di dalam `iframe` agar seluruh tabel tampil penuh tanpa terpotong.
+- Cache-busting versi `emisi-web-v2.html` dan `src/main.js` diperbarui ke `?v=4.2.1`.
+
+## [4.2.0] - 2026-12-27
+### Changed
+- Mengganti tampilan & grafik **Chapter 2 (`#ch-carbon`)** dengan [`emisi-web-v2.html`](emisi-web-v2.html) melalui iframe seamless (auto-height tanpa *double scrollbar*).
+- Menambahkan modul [`src/features/emisiEmbed.js`](src/features/emisiEmbed.js) yang mendengarkan `postMessage({ emisiTinggi })` untuk tinggi otomatis dan mengirim `postMessage({ emisiGulir })` untuk efek parallax di desktop.
+- Menyesuaikan latar `.chapter-carbon` ke `#060D14` agar menyatu mulus dengan `emisi-web-v2.html`, serta mematikan `backdrop-filter: blur` dan animasi `aurora` pada mobile (`<= 768px`) di `emisi-web-v2.html`.
+- Cache-busting versi aset diperbarui ke `?v=4.2.0`.
+
 ## [4.1.0] - 2026-12-27
 ### Added & Performance (Mobile-First Progressive Enhancement)
 - **`src/features/hero3dLoader.js` & `index.html`:** Menggunakan `data-src` pada `.hero-3d-iframe` sehingga di mobile (`<= 768px`) file WebGL `pabrik-3d-v6.html` (3,38 MB) **sama sekali tidak diunduh atau dijalankan** saat halaman dibuka. Desktop tetap memuat 3D inline otomatis seperti biasa.

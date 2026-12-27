@@ -147,13 +147,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>#geo{display:none}#era{top:
 #side{top:132px;width:270px}.bar{height:14px;border-radius:7px;margin:2px 0 8px;min-width:4px}#side input[type=number]{width:100%;padding:6px;border-radius:8px;border:0;color:#000}
 @media(max-width:1000px){#era{top:auto;bottom:140px}}@media(max-width:700px){#side{width:210px;bottom:200px}}</style>`);
 document.body.insertAdjacentHTML('beforeend',`<div class="p" id="era"><button id="era1">1. Coal Baseline (2019)</button><button id="era2">2. Geothermal / REC (2025)</button></div>`);
-el('era1').onclick=()=>{geoOn=false;drone();ui()};el('era2').onclick=()=>{geoOn=true;drone();ui()};
+el('era1').onclick=()=>{if(typeof stop==='function'&&timers.length)stop();geoOn=false;drone();ui()};el('era2').onclick=()=>{if(typeof stop==='function'&&timers.length)stop();geoOn=true;drone();ui()};
 document.body.insertAdjacentHTML('beforeend','<div class="p" id="cmp"></div>');
 {const n=SCOPE2_BASELINE.toLocaleString('en-US');
 window.cmp=()=>el('cmp').innerHTML=geoOn?`<b class="ok">0 tCO₂e</b> Scope 2 emissions / yr · reduced ${n} tCO₂e (-100%)`:`<b class="bad">${n} tCO₂e</b> Scope 2 emissions / yr (2019 Baseline)`}
 const ui0=ui;ui=()=>{ui0();cmp()};ui();
 let hide;function say(h,hold){el('card').innerHTML=h;el('card').classList.add('show');clearTimeout(hide);if(!hold)hide=setTimeout(()=>el('card').classList.remove('show'),7000)}
-const info={jx:'<b>Plant JX (Sukabumi)</b><br>4.6 MWp Solar PV rooftop. Grid electricity is certified 100% renewable via PLN REC.',coal:'<b>Before: Coal Power Plant</b><br>Conventional grid electricity from coal generates ~0.911 tCO₂e per MWh.',pv:'<b>Solar PV Rooftop</b><br>6.2 MWp total installed capacity across two sites: Pratama IR (1.6 MWp) & Pratama JX (4.6 MWp).',smoke:'<b>Direct Fuel Emissions</b><br>Scope 1 emissions in 2025: 8,662 tCO₂e. Clean grid electricity eliminates Scope 2; stack shown is illustrative.',geo:'<b>Geothermal / 100% PLN REC</b><br>Verified renewable energy supply eliminating Scope 2 market-based emissions.'};
+const info={jx:'<b>Plant JX (Sukabumi)</b><br>4.6 MWp Solar PV rooftop. Grid electricity is certified 100% renewable via PLN REC.',coal:'<b>Before: Coal Power Plant</b><br>Conventional grid electricity from coal generates ~0.911 tCO₂e per MWh.',pv:'<b>Plant IR (Tangerang)</b><br>1.6 MWp Solar PV rooftop installed. Grid electricity is certified 100% renewable via PLN REC.',smoke:'<b>Direct Fuel Emissions</b><br>Scope 1 emissions in 2025: 8,662 tCO₂e. Clean grid electricity eliminates Scope 2; stack shown is illustrative.',geo:'<b>Geothermal / 100% PLN REC</b><br>Verified renewable energy supply eliminating Scope 2 market-based emissions.'};
 const tags=[['pv','IR · 1.6 MWp',X(1190),13,Z(700),()=>true],['jx','JX · 4.6 MWp',-150,16,0,()=>true],['coal','Coal Plant',X(2000),34,Z(560),()=>!geoOn],['geo','Geothermal / REC',X(2000),17,Z(560),()=>geoOn]].map(([id,name,x,y,z,on])=>{const b=document.createElement('button');b.className='tag';b.textContent=name;b.onclick=()=>say(info[id]);document.body.append(b);return{b,v:new T.Vector3(x,y,z),on}});
 const hemi=scene.children.find(o=>o.isHemisphereLight),night=new T.Color(0x3a4a78),dayC=new T.Color(0xffffff);
 let hour=11,shownH=11,lastBg='',lastJt='',lastSol='';
@@ -170,6 +170,7 @@ let timers=[];
 function stop(){timers.forEach(clearTimeout);timers=[];el('tour').textContent='Start Tour';el('tour').classList.remove('on');el('card').classList.remove('show')}
 function set(p,g,h){pvOn=p;geoOn=g;hour=h;el('jam').value=h;ui()}
 const steps=[()=>{set(true,false,10);drone();say('<b>1. Our Two Solar Sites</b><br>Pratama IR (right) and JX (left), totaling 6.2 MWp rooftop solar.',1)},
+()=>{view(.35,.78,155,X(1190),Z(700));say(info.pv,1)},
 ()=>{view(.35,.75,170,-150,5);say(info.jx,1)},
 ()=>{set(true,false,10);view(-.5,1.05,170,55,-30);say(info.coal,1)},
 ()=>{set(true,true,10);view(-.5,1.05,170,55,-30);say(info.geo,1)},

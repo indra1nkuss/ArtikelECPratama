@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=4.1.0" />
+  <link rel="stylesheet" href="styles/main.css?v=4.2.0" />
 </head>
 
 <body>
@@ -155,7 +155,7 @@
     <!-- Desktop 3D iframe (src injected by hero3dLoader.js only on desktop > 768px) -->
     <iframe
       class="hero-3d-iframe"
-      data-src="pabrik-3d-v6.html?v=4.1.0"
+      data-src="pabrik-3d-v6.html?v=4.2.5"
       title="Pabrik Pratama 3D — Energy Conservation"
       allowfullscreen>
     </iframe>
@@ -220,278 +220,18 @@
     </iframe>
   </div>
 
-  <!-- ===== CHAPTER 2.5: CARBON PERFORMANCE CHART ===== -->
-  <!-- ===== CHAPTER 2.5: CARBON PERFORMANCE DASHBOARD & CHART ===== -->
-  <section class="chapter chapter-carbon" id="ch-carbon">
-    <div class="carbon-transition-glow"></div>
-    <div class="container-wide">
-
-      <!-- Header -->
-      <div class="carbon-header">
-        <div class="chapter-label">Chapter 02 &bull; Carbon Performance</div>
-        <h2 class="chapter-heading">Continuously Decreasing <br /><em>Emissions Trajectory</em></h2>
-        <p class="carbon-intro">Our sustainable energy transformation delivers measurable carbon emission reductions.
-          Every kilowatt of clean energy adopted directly accelerates industrial decarbonization.</p>
-      </div>
-
-      <!-- ABSOLUTE OF EMISSION TARGET TRACKING - Market Based Banner -->
-      <div class="carbon-target-tracking-banner">
-        <div class="ctt-header">
-          <div class="ctt-badge">
-            <span class="ctt-icon">&#x1F4CA;</span>
-            <div>
-              <h3 class="ctt-title">ABSOLUTE OF EMISSION TARGET TRACKING &mdash; Market Based</h3>
-              <span class="ctt-sub">Scope 1 &amp; Scope 2 Emission Accounting &bull; Period 2019 (Baseline) to
-                2025</span>
-            </div>
-          </div>
-          <span class="ctt-tag">Market-Based Methodology</span>
-        </div>
-        <p class="ctt-desc">Absolute greenhouse gas (GHG) emission target tracking transparently compares annual
-          reduction pathways against actual verified emissions across all operational facilities.</p>
-      </div>
-
-      <!-- Scope Selector Tabs -->
-      <div class="carbon-scope-switcher">
-        <button class="cscope-btn active" data-scope="scope1">
-          <span class="cs-indicator cs-s1"></span>
-          <span class="cs-label">Scope 1 (Direct Emissions)</span>
-        </button>
-        <button class="cscope-btn" data-scope="scope2">
-          <span class="cs-indicator cs-s2"></span>
-          <span class="cs-label">Scope 2 (Electricity / Renewables)</span>
-        </button>
-        <button class="cscope-btn" data-scope="total">
-          <span class="cs-indicator cs-total"></span>
-          <span class="cs-label">Total Scope 1 + 2 (Combined)</span>
-        </button>
-      </div>
-
-      <!-- KPI 4 Kotak di atas Grafik: Baseline, Aktual 2025, Penurunan 2019-2025, Persentase -->
-      <div class="carbon-kpi-strip" id="carbonKpiStrip">
-        <!-- Kotak 1: Baseline 2019 -->
-        <div class="ckpi-card">
-          <div class="ckpi-icon">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M16 4C9.37 4 4 9.37 4 16s5.37 12 12 12 12-5.37 12-12S22.63 4 16 4z" stroke="currentColor"
-                stroke-width="1.8" />
-              <path d="M16 10v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div class="ckpi-val" id="kpiBaselineVal" data-val="11409">11,409 tCO₂e</div>
-          <div class="ckpi-label">Baseline Emissions (2019)</div>
-          <div class="ckpi-sub" id="kpiBaselineSub">Target reference point</div>
-        </div>
-
-        <!-- Kotak 2: Aktual 2025 -->
-        <div class="ckpi-card ckpi-curr">
-          <div class="ckpi-icon">
-            <svg viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.8" />
-              <path d="M16 10v3l-3 3h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="ckpi-val" id="kpiCurrentVal" data-val="8662">8,662 tCO₂e</div>
-          <div class="ckpi-label">Actual Emissions (2025)</div>
-          <div class="ckpi-sub" id="kpiCurrentSub">Current year verified emissions</div>
-        </div>
-
-        <!-- Kotak 3: Angka Penurunan 2019 - 2025 -->
-        <div class="ckpi-card ckpi-hero">
-          <div class="ckpi-icon">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M6 26L14 14l5 6 4-8 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="ckpi-val" id="kpiReductionVal" data-val="2747">-2,747 tCO₂e</div>
-          <div class="ckpi-label">Emission Reduction (2019 &rarr; 2025)</div>
-          <div class="ckpi-sub" id="kpiReductionSub">Absolute emission reduction</div>
-        </div>
-
-        <!-- Kotak 4: Persentase Pengurangan -->
-        <div class="ckpi-card ckpi-pct">
-          <div class="ckpi-icon">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M16 28V8M8 16l8-8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="ckpi-val" id="kpiPercentVal" data-val="24.1">-24.1%</div>
-          <div class="ckpi-label">Percentage Reduction</div>
-          <div class="ckpi-sub" id="kpiPercentSub">Reduction from 2019 baseline</div>
-        </div>
-      </div>
-
-      <!-- Chart Container (Interactive Target vs Actual) -->
-      <div class="carbon-chart-wrap">
-        <div class="chart-legend">
-          <div class="cl-item">
-            <span class="cl-dot cl-dot-target"></span>
-            <span>Target Emissions (tCO₂e)</span>
-          </div>
-          <div class="cl-item">
-            <span class="cl-dot cl-dot-emission"></span>
-            <span>Actual Emissions (tCO₂e)</span>
-          </div>
-          <div class="cl-hint">
-            <span class="cl-hint-icon">&#x1F446;</span>
-            <span>Touch / hover over bars for detailed yearly data</span>
-          </div>
-        </div>
-
-        <!-- Main Chart Plot Area -->
-        <div class="carbon-chart" id="carbonChart">
-          <div class="chart-y-axis" id="chartYAxis">
-            <span>15K</span>
-            <span>10K</span>
-            <span>5K</span>
-            <span>0</span>
-          </div>
-
-          <div class="chart-plot-area">
-            <div class="chart-gridlines">
-              <div class="cg-line"></div>
-              <div class="cg-line"></div>
-              <div class="cg-line"></div>
-              <div class="cg-line cg-line-base"></div>
-            </div>
-
-            <!-- Dynamic Columns container rendered via JS -->
-            <div class="chart-columns" id="carbonChartColumns">
-              <!-- Rendered dynamically for Scope 1, Scope 2, or Total -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Data Tables Area (Scope 1 & Scope 2 Tables) -->
-      <div class="carbon-tables-wrap">
-        <div class="ct-header-block">
-          <div class="ct-main-title">
-            <span class="ct-dot"></span>
-            <span>Official Target &amp; Actual Emission Matrix (tCO₂e)</span>
-          </div>
-          <span class="ct-source-badge">Verified &bull; 2019 Baseline</span>
-        </div>
-
-        <!-- Tabel Scope 1 -->
-        <div class="carbon-table-card is-scope-active" data-table-scope="scope1">
-          <div class="ctable-title-bar">
-            <div class="ct-badge-pill cs1-pill">&#x1F525; Scope 1 &mdash; Direct Emissions</div>
-            <span class="ct-scope-info">Fuel Consumption &amp; Stationary Combustion</span>
-          </div>
-          <div class="table-responsive">
-            <table class="carbon-matrix-table">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th>2019<br /><small>(Baseline)</small></th>
-                  <th>2020</th>
-                  <th>2021</th>
-                  <th>2022</th>
-                  <th>2023</th>
-                  <th>2024</th>
-                  <th>2025</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="tr-satuan">
-                  <td class="td-lead">Unit</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                </tr>
-                <tr class="tr-target">
-                  <td class="td-lead">Target</td>
-                  <td>11.409</td>
-                  <td>10.929</td>
-                  <td>10.450</td>
-                  <td>9.971</td>
-                  <td>9.971</td>
-                  <td>9.013</td>
-                  <td>8.534</td>
-                </tr>
-                <tr class="tr-aktual">
-                  <td class="td-lead">Actual</td>
-                  <td><strong>11.409</strong></td>
-                  <td><strong>10.024</strong></td>
-                  <td><strong>12.862</strong></td>
-                  <td><strong>11.673</strong></td>
-                  <td><strong>9.853</strong></td>
-                  <td><strong>9.556</strong></td>
-                  <td><strong class="val-highlight">8.662</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Tabel Scope 2 -->
-        <div class="carbon-table-card" data-table-scope="scope2">
-          <div class="ctable-title-bar">
-            <div class="ct-badge-pill cs2-pill">&#x26A1; Scope 2 &mdash; Indirect Emissions (Market-Based)</div>
-            <span class="ct-scope-info">Grid Electricity &bull; 100% Renewable via PLN REC (2024 &amp; 2025)</span>
-          </div>
-          <div class="table-responsive">
-            <table class="carbon-matrix-table">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th>2019<br /><small>(Baseline)</small></th>
-                  <th>2020</th>
-                  <th>2021</th>
-                  <th>2022</th>
-                  <th>2023</th>
-                  <th>2024</th>
-                  <th>2025</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="tr-satuan">
-                  <td class="td-lead">Unit</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                  <td>tCO₂e</td>
-                </tr>
-                <tr class="tr-target">
-                  <td class="td-lead">Target</td>
-                  <td>73.149</td>
-                  <td>70.077</td>
-                  <td>67.005</td>
-                  <td>63.932</td>
-                  <td>60.860</td>
-                  <td>57.788</td>
-                  <td>54.715</td>
-                </tr>
-                <tr class="tr-aktual">
-                  <td class="td-lead">Actual</td>
-                  <td><strong>73.149</strong></td>
-                  <td><strong>60.893</strong></td>
-                  <td><strong>85.084</strong></td>
-                  <td><strong>54.619</strong></td>
-                  <td><strong>55.264</strong></td>
-                  <td><strong class="val-zero">&#x2705; 0</strong></td>
-                  <td><strong class="val-zero">&#x2705; 0</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </div>
+  <!-- ===== CHAPTER 2: CARBON PERFORMANCE (emisi-web-v2.html) ===== -->
+  <section class="chapter chapter-carbon emisi-embed-section" id="ch-carbon">
+    <iframe
+      id="emisiIframe"
+      class="emisi-embed-frame"
+      src="emisi-web-v2.html?v=4.2.4"
+      title="Official Target &amp; Actual Emission Matrix (2019–2025)"
+      loading="lazy"
+      scrolling="no">
+    </iframe>
   </section>
-  <!-- ===== END CHAPTER 2.5 ===== -->
+  <!-- ===== END CHAPTER 2 ===== -->
 
   <!-- ===== CHAPTER 3: SCOPE IMPLEMENTASI (INTERACTIVE SPLIT STEPPER) ===== -->
   <section class="chapter sx-ops-section" id="ch-pillars">
@@ -1287,7 +1027,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <script type="module" src="src/main.js?v=4.1.0"></script>
+  <script type="module" src="src/main.js?v=4.2.1"></script>
 </body>
 
 </html>

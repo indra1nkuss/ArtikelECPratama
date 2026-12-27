@@ -2,10 +2,24 @@
    SOLARIS ENERGY GRID THEME (DAYLIGHT SAGE + FOREST TEAL + SOLAR ORANGE)
    ============================================= */
 .chapter-carbon {
-  background:
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(232, 102, 10, 0.07) 0%, transparent 45%),
-    #0E1718 !important;
+  background: #060D14 !important;
+  padding: 12px 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.emisi-embed-section {
+  display: block !important;
+  min-height: auto !important;
+  overflow: hidden !important;
+}
+.emisi-embed-frame {
+  width: 100%;
+  min-height: 540px;
+  height: 1100px;
+  border: none;
+  display: block;
+  background: #060D14;
+  overflow: hidden;
 }
 .chapter-numbers {
   background: #0E1718;

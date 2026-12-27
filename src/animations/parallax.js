@@ -165,7 +165,7 @@ export function initParallaxAndReveals() {
     const heroBrand = document.querySelector('.hero-3d-brand');
     const heroScrollBtn = document.getElementById('heroScrollHint');
     gsap.set([heroIframe, heroBrand, heroScrollBtn].filter(Boolean), { clearProps: 'transform,opacity' });
-    gsap.set('.carbon-header, #ch-journey .chapter-heading, .gallery-header-row', { clearProps: 'transform,opacity' });
+    gsap.set('#ch-journey .chapter-heading, .gallery-header-row', { clearProps: 'transform,opacity' });
     return;
   }
 
@@ -196,57 +196,6 @@ export function initParallaxAndReveals() {
         ease: 'none',
         immediateRender: false,
         scrollTrigger: { trigger: heroSection, start: 'top top', end: '42% top', scrub: 0.35 }
-      }
-    );
-  }
-
-  // Carbon chapter multi-speed parallax
-  const carbonHeader = document.querySelector('.carbon-header');
-  if (carbonHeader) {
-    gsap.fromTo(carbonHeader,
-      { y: mobile ? 30 : 65, opacity: 0.1 },
-      {
-        y: mobile ? -10 : -24,
-        opacity: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: '#ch-carbon', start: 'top 95%', end: 'top 25%', scrub: 0.5 }
-      }
-    );
-  }
-  if (!mobile) {
-    const trackingBanner = document.querySelector('.carbon-target-tracking-banner');
-    const chartWrap = document.querySelector('.carbon-chart-wrap');
-    if (trackingBanner) {
-      gsap.fromTo(trackingBanner, { y: 34 }, {
-        y: -14, ease: 'none',
-        scrollTrigger: { trigger: '#ch-carbon', start: 'top 85%', end: 'bottom 20%', scrub: 0.6 }
-      });
-    }
-    if (chartWrap) {
-      gsap.fromTo(chartWrap, { y: 42 }, {
-        y: -14, ease: 'none',
-        scrollTrigger: { trigger: chartWrap, start: 'top 95%', end: 'bottom 15%', scrub: 0.6 }
-      });
-    }
-  }
-
-  const scopeSwitcher = document.querySelector('.carbon-scope-switcher');
-  if (scopeSwitcher) {
-    gsap.fromTo(scopeSwitcher,
-      { opacity: 0, y: 28, scale: 0.97 },
-      {
-        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: scopeSwitcher, start: 'top 88%', toggleActions: 'play none none reverse' }
-      }
-    );
-  }
-  const tableCards = gsap.utils.toArray('.carbon-table-card');
-  if (tableCards.length) {
-    gsap.fromTo(tableCards,
-      { opacity: 0, y: 40, scale: 0.98 },
-      {
-        opacity: 1, y: 0, scale: 1, duration: 0.75, stagger: 0.14, ease: 'power3.out',
-        scrollTrigger: { trigger: '.carbon-tables-wrap', start: 'top 86%', toggleActions: 'play none none reverse' }
       }
     );
   }
